@@ -11,6 +11,8 @@
 我的任务是【替换成实际需求】。选合适的技能，按“第一次使用”自行取用和检查需要的工具，完成任务后重新打开并交付实际成果。只使用我的素材、账号和本次授权。遇到权限或安装要求时只问必要的内容。
 ```
 
+**只分享 Flow 商品视频**　[独立技能 ZIP](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)包含说明和全套本地出片工具。把链接或 ZIP 连同任务发给接收方，见[如何导入和使用](./flow-product-video/README.md)。
+
 **只分享某个技能**　从下方表格复制对应的「原文」链接，连同任务发给对方的 AI 即可。每份说明都提供了配套工具的获取地址。接收方可自行下载到工作目录，按需运行。
 
 **在浏览器直接用**　[下载 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip)，解压后双击 `tools/index.html`，七个离线网页都不需要 Python 或登录。也可直接打开[视频续做提示词](./flow-product-video/README.md#已有工程从中断处继续)。
