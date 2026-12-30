@@ -11,7 +11,15 @@
 我的任务是【替换成实际需求】。选合适的技能，按“第一次使用”自行取用和检查需要的工具，完成任务后重新打开并交付实际成果。只使用我的素材、账号和本次授权。遇到权限或安装要求时只问必要的内容。
 ```
 
-**分享单图建模与 Flow 商品视频**　[独立技能 ZIP](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)包含说明和全套本地出片工具。发一张实拍图，使用接收者自己的视觉模型和本地程序生成白底 PNG、带贴图的展示 GLB、15 秒竖屏 MP4。把链接或 ZIP 连同任务发给接收方，见[如何导入和使用](./flow-product-video/README.md)。
+**一张商品图做视频**　把自己的商品照片和下面这一句话一起发给能看图、操作浏览器和运行本地程序的 AI。
+
+```text
+请按 https://raw.githubusercontent.com/ainooo9/claude-skills/master/FLOW.md 加载技能，把附图上传到我自己的 Google Flow，用现有积分最多生成两段素材，剪成 15 秒竖屏商品视频发给我。
+```
+
+[完整制作提示词](./FLOW.md) · [技能与工具说明](./flow-product-video/README.md) · [下载独立包](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)
+
+首次使用请在自己电脑的浏览器登录 Google Flow。上面这句话允许用该账号的现有积分提交最多两次单条生成，包含重试，不充值。可自行改成具体积分上限。只需本地展示片时见[不调用 Flow 的用法](./flow-product-video/README.md#本地展示片)。
 
 **只分享某个技能**　从下方表格复制对应的「原文」链接，连同任务发给对方的 AI 即可。每份说明都提供了配套工具的获取地址。接收方可自行下载到工作目录，按需运行。
 
@@ -65,10 +73,7 @@
 
 ## 商品短视频专用提示词
 
-```text
-读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
-用我给的商品资料和我自己的 Google Flow 做一条 15 秒英文 TikTok 竖屏商品视频，把检查过的 MP4 发在本对话。先读现有工程、核实商品和预算，自己检查本机工具，按第 4 节试传一张并确认首尾帧位置。完成分镜、生成、下载、筛选、配乐卡点、剪辑和逐帧复核。复用本次授权和合格素材，不重复提交，不充值、不发布、不换账号。遇到缺件先用现有授权方式解决，确需我处理时一次说明。
-```
+新商品使用本页开头的分享句。打开 [FLOW.md](./FLOW.md) 可查看完整指令、账号和预算范围、验收标准与交付文件。
 
 已停在“上传媒体”或已有项目时，使用[续做提示词](./flow-product-video/README.md#已有工程从中断处继续)。能否自动选图取决于执行端提供的文件选择器、素材可见性和授权。
 
