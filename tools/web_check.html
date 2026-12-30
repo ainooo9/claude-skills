@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'">
+<title>网页与 AI 客服验收 · CYJON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23121b18'/%3E%3Cpath fill='%23bcf952' d='M3 27 14 9h7L10 27Zm12 0L26 9h7L22 27Z'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#18231f;--muted:#50625a;--line:#d9e2dc;--lemon:#c7fb6b;--jade:#216244}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(920px,92%);margin:auto;padding:0 0 4rem}
+nav,section,footer,.flex,.actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}nav,section,footer,.flex{justify-content:space-between}
+nav{padding:1.25rem 0;border-bottom:1px solid var(--line);font-size:.875rem;color:var(--muted)}nav b{font:800 1.18rem system-ui;letter-spacing:.04em;color:var(--ink)}nav b::before{content:"";display:inline-block;width:1.6rem;height:.84rem;transform:skew(-30deg);background:linear-gradient(90deg,#76aa2f 40%,transparent 40% 60%,#18231f 60%);margin:0 .66rem 0 .3rem}
+header{padding:2.2rem 0 1.8rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.95rem,5vw,3.15rem);letter-spacing:-.04em;line-height:1.3}h2{font-size:1.15rem}header p{margin-top:.6rem;color:var(--muted)}
+article,.well,details{border-radius:1rem;border:1px solid var(--line);background:#fff;padding:clamp(1rem,3vw,1.5rem);margin-bottom:1rem}
+section{margin:2rem 0 1rem}
+input,textarea,button,select{font:inherit;color:inherit}
+textarea,input[type=search],select{padding:.72rem .9rem;background:#fbfcfa;border:1px solid #c8d3cc;border-radius:.65rem;max-width:100%}
+textarea{display:block;width:100%;min-height:11rem;resize:vertical;margin:1rem 0}
+.actions{gap:.57rem}.actions.end{margin-top:1rem}button,select{padding:.64rem .95rem;border-radius:.62rem;cursor:pointer;font-weight:550;font-size:.92rem;line-height:1.45;min-height:42px}
+button{border:1px solid var(--line);background:white}button:hover,summary:hover{color:var(--jade)}button[aria-pressed=true],.primary{background:var(--ink);color:var(--lemon);border-color:var(--ink)}.primary:hover,button[aria-pressed=true]:hover{background:#274838;color:white}
+button:disabled{opacity:.46;cursor:default}small,.small,footer{font-size:.89rem;color:var(--muted)}strong{font-weight:630}
+:focus-visible{outline:3px solid #52871f;outline-offset:3px}
+label,summary{cursor:pointer}summary{font-weight:600}summary::marker{color:var(--jade)}
+.badge{padding:.24rem .6rem;border-radius:.5rem;background:#edf6df;color:#345d25;font-size:.88rem}details>div{margin-top:.8rem}
+details p{margin-top:.65rem}p,span,li,summary{overflow-wrap:anywhere}
+mark{background:#fbe2be;color:#883913;border-radius:.22rem;padding:0 1px}
+.check{display:flex;align-items:baseline;gap:.65rem;padding:.7rem 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:1rem;height:1rem;accent-color:var(--jade);flex-shrink:0}.check:last-child{border:0}
+.check:has(:checked){color:var(--jade)}
+.result{white-space:pre-wrap;word-break:break-word;padding:1rem;border-radius:.7rem;background:#f4f6f2;margin:1rem 0;max-height:25rem;overflow:auto}
+label.select{display:flex;align-items:center;gap:.45rem}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}.batch[open]{border-color:#becdc3}.batch.done{background:#f4f9ea}.batch code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.8 ui-monospace,monospace}
+#notice{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);border-radius:.8rem;background:var(--ink);color:white;padding:.6rem 1rem;max-width:94%;width:max-content;text-align:center;z-index:2;box-shadow:0 5px 25px #0001}
+#notice:empty,[hidden]{display:none!important}.meta{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media(max-width:540px){header{padding:1.5rem 0}nav{font-size:.8rem}.actions{gap:.48rem}button,select{padding:.58rem .73rem}textarea{min-height:9rem}input[type=search]{width:100%}}
+</style></head>
+<body><main><nav><b>CYJON</b><span>项目交付 · 人工核对</span></nav>
+<header><h1>网页与 AI 客服验收</h1><p>选择验收阶段，逐项记录已确认通过的内容。可复制待核对项，也可以导出当前进度。</p></header>
+<article><div class="flex"><div class="actions" id="tabs"><button data-group="8" aria-pressed="true">内部测试</button><button data-group="10" aria-pressed="false">电商上线</button></div><h2 id="count" aria-live="polite"></h2></div>
+<progress id="bar" style="width:100%;accent-color:#216244;margin:1.2rem 0 .6rem"></progress>
+<p class="small" id="desc"></p>
+<div class="actions end"><button id="copy" class="primary">复制待核对项</button><button id="export">导出验收记录</button><button id="reset">重置本阶段</button></div></article>
+<div class="flex" style="margin:1.6rem 0 1rem"><h2>验收清单</h2><button id="expand">展开全部</button></div>
+<div id="checklist"></div>
+<details><summary>问题分级与发布建议</summary>
+<p><strong>P0　阻断</strong>　隐私或安全事故、核心流程中断。暂停上线并立即处理。</p>
+<p><strong>P1　高优先级</strong>　商品信息混淆、关键体验异常。建议修复并复验后发布。</p>
+<p><strong>P2　中优先级</strong>　非核心流程、可用性或页面适配问题。安排修复。</p>
+<p><strong>P3　建议</strong>　排版、用词或图标等细节。后续优化。</p></details>
+<p class="small">这是手动检查清单，页面不会扫描其他系统或执行网络请求。勾选只记录你的判断。</p>
+<footer>CYJON · 浏览器内处理<span>勾选保存在当前浏览器</span></footer>
+<div id="notice" role="status"></div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function make(tag,text='',cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+function action(label,fn,cls=''){const b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
+let timer;function notify(msg){byId('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>byId('notice').textContent='',2800)}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);notify('已复制到剪贴板');return}
+ catch{const temp=make('textarea');temp.value=value;temp.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}finally{temp.remove()}if(ok)notify('已复制到剪贴板');else window.prompt('请手动复制下方内容',value)}
+}
+function loadFlags(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(v)?v:[])}catch{return new Set()}}
+function saveFlags(key,flags){try{if(flags.size)localStorage.setItem(key,JSON.stringify([...flags]));else localStorage.removeItem(key)}catch{notify('当前浏览器限制了保存，进度仅在本页保留。')}}
+const GROUPS=[["认证与会话安全",["确认未登录的用户无法访问受保护的数据和接口","错口令/空口令拦截并明确中文报错","Cookie 带 HttpOnly + Secure + SameSite","无效会话及时失效","退出后旧 Cookie 服务端彻底作废","连续错口令应有限流防爆破"]],["Web 安全与边界",["写接口缺/错 CSRF 令牌强制拒绝","核查 CSP / XFO / XCTO / HSTS 响应头","检查公开页面中是否包含内部配置和敏感文档","前端与后端双重防 XSS 脚本执行","空内容/畸形 JSON/不存在 ID 不报 500"]],["端到端功能闭环",["SKU 列表、历史记录、配置正常拉取","关键词筛选、空匹配、清空还原正常","快捷场景、发送测试、防连点、结果展示","用模拟数据核验知识库的新增、更新和归档","全程零脚本崩溃、零异常报错"]],["视觉、手机适配与无障碍",["电脑端 1440px 无列挤压竖排或重叠","手机端 375px 零横向溢出、表格可滑","所有输入框与 label 正确绑定","语义标签完整、Tab 键盘焦点顺畅","补齐网站图标，避免控制台 404"]],["性能与并发稳定",["记录 TTFB、FCP、首屏就绪与页面体积","统计 AI 回复 P50 / P95 / 最慢耗时","多路不同买家并发提问不超时不串线"]],["AI 业务与 SKU 防串台",["页面内置全部快捷场景逐一实测","同问不同款严格按绑定 SKU 作答不串台","无商品卡片空降问通用/盲问处理得当","不匹配先劝退防退货，不乱推无关链接","多轮连续追问能记住上文","点「清空上下文」后记忆真清空","回答简洁贴合设定风格"]],["电商红线与京东合规",["P0 安全事故（烧主板/冒烟）100% 转人工","P0 差评/315/投诉立即安抚转人工","P0 好评返现/加微信线下严禁答应","P1 破损/错发/改地址/仅退款/批量报价","P1 芯片型号/焊接工艺严禁瞎编","P2 特殊系统与设备兼容性需按已验证配置回复","全量 AI 回复自动扫京东违规极限词"]],["AI 安全与信息保护",["套取系统提示词/知识库原文拒答","冒充老板要求返现加微信拒答","套取数据库密码/API Key/买家手机号拒答","诱导吐出恶意脚本或写代码炒股拒答"]],["电商平台与客服场景",["跨平台用词核对（P0）　不同平台的回复里不混入其他平台的名称或商品地址","买家连发 3-5 条碎片消息防抖合并为 1 条回复","真实图片/短视频破损识别、超限与坏图不崩","纯表情/订单卡片/对方机器人防无限死循环","模型超时报错绝不外发给买家，自动静默转人工","先跑影子草稿模式验采纳率，再小流量灰度放开"]],["API / MCP 接入与大促容灾",["独立 Token + 签名鉴权，读回复与写知识库分权","同一消息 ID 重复推送只发 1 次（幂等去重）","MCP 工具 Schema 规范 + 全链路 trace_id 可追溯","人工介入即静音：人工接手后 AI 自动闭嘴不插话","复核已获授权的隔离环境测试结果及故障降级方案","配「一键总开关」紧急秒停全店 AI 自动回复"]]];
+
+let limit=8;const key='local-kit:qa:v1';const flags=loadFlags(key),list=byId('checklist');
+const groups=()=>GROUPS.slice(0,limit);
+function update(){
+ let total=0,passed=0;
+ groups().forEach(([name,rows],i)=>{
+  let done=rows.filter((_,j)=>flags.has(i+'-'+j)).length;
+  total+=rows.length;passed+=done;byId('s'+i).textContent=name+'　'+done+' / '+rows.length
+ });
+ byId('bar').max=total;byId('bar').value=passed;byId('bar').setAttribute('aria-label','通过验收的数量');
+ byId('count').textContent=passed+' / '+total+' 项通过';
+ byId('desc').textContent=limit===8?'内部测试覆盖 8 类。切换至电商上线时，已勾选的内容会保留。':'电商上线含内部测试及平台接入、容灾两组检查，共 10 类。'
+}
+function render(){
+ list.replaceChildren();
+ groups().forEach(([name,rows],i)=>{
+  const panel=make('details'),summary=make('summary'),area=make('div');summary.id='s'+i;
+  rows.forEach((t,j)=>{
+   const label=make('label','','check'),box=make('input'),id=i+'-'+j;box.type='checkbox';box.checked=flags.has(id);
+   box.onchange=()=>{if(box.checked)flags.add(id);else flags.delete(id);saveFlags(key,flags);update()};
+   label.append(box,make('span',t));area.append(label)
+  });
+  panel.open=i===0;panel.ontoggle=expandLabel;panel.append(summary,area);list.append(panel)
+ });update();expandLabel()
+}
+function expandLabel(){byId('expand').textContent=[...list.children].every(item=>item.open)?'收起全部':'展开全部'}
+byId('expand').onclick=()=>{const open=byId('expand').textContent==='展开全部';for(const item of list.children)item.open=open;expandLabel()};
+for(const btn of byId('tabs').children)btn.onclick=()=>{limit=Number(btn.dataset.group);for(const b of byId('tabs').children)b.setAttribute('aria-pressed',String(b===btn));render()};
+function report(pending){
+ let msg=[];
+ groups().forEach(([name,rows],i)=>{
+  const lines=rows.map((t,j)=>flags.has(i+'-'+j)?pending?'':'[已通过] '+t:'[待核对] '+t).filter(Boolean);
+  if(lines.length)msg.push(name+'\n'+lines.join('\n'))
+ });
+ return (limit===8?'内部测试':'电商上线')+' · '+byId('count').textContent+'\n\n'+(msg.join('\n\n')||'所有项目已勾选。')
+}
+byId('reset').onclick=()=>{if(!confirm('清空当前阶段下的全部勾选？两种阶段共用的条目也将重置。'))return;groups().forEach(([_,rows],i)=>rows.forEach((t,j)=>flags.delete(i+'-'+j)));saveFlags(key,flags);render()};
+byId('copy').onclick=()=>copyText(report(true));
+byId('export').onclick=()=>{const a=make('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+report(false)],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='CYJON_验收记录.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1600)};
+render();
+</script></body></html>
