@@ -7,6 +7,8 @@ description: "整理本次工作会话，生成可交给下一位 AI 的进度�
 
 目标是让新接手的人知道成品在哪里、哪项已经测过、接下来能做什么。接受对话中可见的用户与助手文字、用户点名的文件和用户主动提供的导出。无需账号、外部脚本或后台服务。
 
+需要从结构化任务记录生成交接时，可保存并检查 [session_tools.py](https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/session_tools.py)，在脚本所在的新工作目录用 Python 3.9+（Windows 可用 `py -3` 调用） 运行 `python3 session_tools.py init tasks.json`。替换其中的示例数据并核对证据后，用 `python3 session_tools.py render tasks.json` 离线预览交接 Markdown。
+
 ## 根据意图选择范围
 
 - “还有什么没完成”或“接着上次做”　只读用户给出的交接文件及相关证据，先核对当前版本，不自动写日志。
