@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CYJON · 电商工具箱</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6ef;--ink:#142f29;--muted:#4b665e;--line:#c8d1c8;--lime:#e1fa86}
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);margin:0}
+main,header,footer{width:min(1160px,90vw);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:1.5rem 0}
+header b{font-size:20px;letter-spacing:.15em}
+header span{display:flex;align-items:center;gap:.55rem}
+header span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#347651}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.45rem,5.6vw,4.8rem);letter-spacing:-.05em;line-height:1.2}
+h2{font-size:1.12rem;font-weight:600;margin:0 0 1.25rem;display:flex;align-items:center;gap:1em}
+h2:after{content:'';height:1px;flex:1;background:var(--line)}
+.intro{padding:clamp(2rem,5vw,4.4rem) 0}
+.intro p{color:var(--muted);margin:1rem 0 0;max-width:40em}
+section{margin-bottom:2.8rem}@media(min-width:901px){section:first-of-type .cards{grid-template-columns:repeat(4,minmax(0,1fr))}section:first-of-type .card{padding:1.35rem}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+a{color:inherit;text-underline-offset:4px}
+.card{border-radius:16px;background:#fff;text-decoration:none;display:flex;flex-direction:column;gap:.45rem;padding:1.6rem;transition:transform .16s;box-shadow:0 0 0 1px var(--line) inset}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--ink) inset}
+.card:focus-visible{outline:3px solid #ac491b;outline-offset:3px}
+.card b{font-size:1.36rem;letter-spacing:-.02em;margin-top:.6rem}
+.card p,footer{color:var(--muted);font-size:.95rem}
+.card .row{font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.row i{font-size:1.3rem;font-weight:400;font-style:normal}
+.dark{color:#f9ffec;background:#123c31}
+.dark .row{color:var(--lime)}
+.dark p{color:#d6e4db}
+.lime{background:var(--lime);box-shadow:none}
+.lime p{color:var(--ink)}
+.cli{border:1px solid var(--line);border-radius:16px;padding:1.4rem;align-items:center}
+.cli b{display:block;margin-bottom:.25rem}
+.cli p{color:var(--muted);max-width:39rem;font-size:.93rem}
+code{font-size:.9rem;background:#142f29;color:#f6f9ec;padding:13px 18px;border-radius:9px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.6rem}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.cards{grid-template-columns:1fr}.card{padding:1.15rem}.card b{margin:0}header{font-size:.86rem}section{margin-bottom:1.8rem}}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}.card{transition:none}}
+</style>
+</head>
+<body id="top">
+<header><b>CYJON</b><span>离线工具集</span></header>
+<main>
+<div class="intro"><h1>电商工具箱</h1><p>选择一项任务就能开始。七个页面均在本机处理，图片和文案不会上传。请保留同目录文件，浏览器返回即可切换工具。</p></div>
+<section><h2>准备商品资料</h2>
+<div class="cards">
+<a class="card dark" href="photo_brief.html"><div class="row">01　图片策划<i aria-hidden="true">↗</i></div><b>商品图工作台</b><p>参照原图写构图提示词，核对接口、材质和光线等 12 个细节。</p></a>
+<a class="card" href="contact_sheet.html"><div class="row">02　图片校对<i aria-hidden="true">↗</i></div><b>商品图拼图</b><p>给多张商品图编号，按文件名或添加顺序排版，导出 PNG 或 JPEG。</p></a>
+<a class="card" href="copy_check.html"><div class="row">03　文案审核<i aria-hidden="true">↗</i></div><b>京东文案自检</b><p>标注商品描述和客服话术中需要复核的用语，按类别查看改写建议。</p></a>
+<a class="card" href="sku_batches.html"><div class="row">04　整理商品<i aria-hidden="true">↗</i></div><b>京东链接分批</b><p>提取商品编号、去重，按每批所需条数整理链接，手动标记导入进度。</p></a>
+</div></section>
+<section><h2>建站与验收</h2>
+<div class="cards">
+<a class="card lime" href="site_brief.html"><div class="row">05　建站准备<i aria-hidden="true">↗</i></div><b>独立站需求单</b><p>把商品、目标访客和购买动作整理成一段可以直接交给 AI 的需求。</p></a>
+<a class="card" href="web_check.html"><div class="row">06　交付检查<i aria-hidden="true">↗</i></div><b>网页与客服验收</b><p>分阶段记录网页、客服和平台接入的测试结果，导出待办和验收记录。</p></a>
+<a class="card" href="shop_check.html"><div class="row">07　交易演练<i aria-hidden="true">↗</i></div><b>商城上线前复核</b><p>用模拟数据检查顾客端、管理端和异常重试，筛选需要修复的项目。</p></a>
+</div></section>
+<section><h2>使用命令行工具</h2>
+<div class="row cli"><div><b>新电脑先做一次自检</b><p>在仓库根目录运行此命令。Windows 可用 py -3 替换 python3。完整说明见 tools/README.md，视频测试需要 FFmpeg。</p></div><code>python3 tools/verify.py</code></div></section>
+</main>
+<footer>部分进度保存在当前浏览器，请在关闭前导出所需记录。<a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>
