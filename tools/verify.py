@@ -260,6 +260,45 @@ def executable(value):
     return str(Path(item).resolve()) if item else None
 
 
+def flow_encoder():
+    """Check PATH and a short list of local installations, never scan home or downloads."""
+    paths = [executable("ffmpeg")]
+    if sys.platform == "darwin":
+        paths += ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/opt/local/bin/ffmpeg"]
+        # An app may ship extra, unrelated binaries. Only allow the known FFmpeg build.
+        tools = Path("/Applications/Hermes Agent.app/Contents/Resources/agent-payload/tools")
+        candidate = tools / "ffmpeg-9.0.1-darwin-arm64/ffmpeg"
+        try:
+            if (candidate.is_file() and candidate.resolve() == candidate
+                    and candidate.stat().st_size == 66335104):
+                checksum = hashlib.sha256()
+                with candidate.open("rb") as stream:
+                    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                        checksum.update(chunk)
+                if checksum.hexdigest() == "35e40cd578d7e7bb10e3b167df3cae169a39039a52c2227249067ec78e55b050":
+                    paths.append(str(candidate))
+        except OSError:
+            pass
+    elif os.name == "nt":
+        if os.environ.get("ProgramFiles"):
+            paths.append(str(Path(os.environ["ProgramFiles"]) / "FFmpeg/bin/ffmpeg.exe"))
+    else:
+        paths += ["/usr/bin/ffmpeg", "/usr/local/bin/ffmpeg"]
+    for path in dict.fromkeys(paths):
+        item = executable(path) if path else None
+        if not item:
+            continue
+        try:
+            encoders = run(item, "-hide_banner", "-encoders")
+            filters = run(item, "-hide_banner", "-filters")
+            if (all(re.search(r"\s" + key + r"\s", encoders) for key in ("libx264", "aac"))
+                    and re.search(r"\sass\s+V->V", filters)):
+                return item
+        except (ValueError, OSError, subprocess.SubprocessError):
+            pass
+    return None
+
+
 def check_guides():
     slugs = ("flow-product-video website-builder motionsites-web-builder motion-site-studio "
              "cinematic-scroll-websites walk-in github-daily-digest video-downloader "
@@ -314,6 +353,8 @@ def main():
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             print("FFmpeg setup failed. Check pip, network, platform and disk. Or pass --ffmpeg.", error)
             return 1
+    elif opt.only == "flow" and not (opt.ffmpeg or os.environ.get("FFMPEG")):
+        FF = flow_encoder()
     else:
         FF = executable(opt.ffmpeg or os.environ.get("FFMPEG") or "ffmpeg")
     ytdlp = executable(opt.yt_dlp or os.environ.get("YT_DLP") or "yt-dlp")
