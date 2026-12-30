@@ -5,7 +5,9 @@ description: "为实物商品制作或修改 Google Flow、Veo 和 TikTok 竖屏
 
 # 商品短视频制作
 
-按用户请求交付分镜、可提交的提示词、局部修订或真实视频文件。可从现有工作继续。本文可以单独作为当前对话的工作说明，普通附件不会自行安装、获取账号或运行。示例均为可替换内容。
+**执行版 v2 · 先区分交付物。** 用户说“做视频、生成、继续、剪好发我”时，目标是把可播放的 MP4 交回当前会话。先检查已有工程和可用工具，实际完成上传、生成、下载、剪辑和复核。分镜、项目、参考图、指令、排队和复核版都是中间产物。用户只要提示词、规划或离线测试时，按指定范围停下。
+
+**接手已暂停的工程**　先读第 4 节，立即核对同一台电脑上的项目、已上传素材、任务历史和本地原片。停在“上传媒体”时，先按第 4.2 节实际操作一张。不要假定用户已上传，也不要要求用户先回复“传好了”。沿用本轮仍然有效的授权，已通过的镜头不重跑。本文不提供账号、权限或积分。
 
 ## 收到任务先做什么
 
@@ -13,11 +15,11 @@ description: "为实物商品制作或修改 Google Flow、Veo 和 TikTok 竖屏
 - **要做新片**　先查看用户指定的图片、说明书、实拍、模型和授权云盘目录，记录能证实的外观、使用方向、动作、限制及卖点。已有信息不要重复问。只追问影响真实用途、画面或授权的缺口。没有指定时做一条 9:16、15 秒、30 fps 的样片，受众语言沿用需求，交付说明用用户的语言。
 - **要修片**　优先读原视频和反馈截图，给出问题时间段与修法。冻结合格镜头、音轨和总时长，局部重做，再复查前后两个剪点。只有截图时仍可给重拍方案和提示词，缺原片就说明无法验证整段动作。
 - **要批量**　先试最难的动作，再完成第一条。将同一产品的固定特征与不同场景分开，按已授权数量扩展。为每条分开记录镜头、版本、实际消耗和通过状态。不要把仅换字幕的副本当成不同场景。
-- **执行能力**　有文字能力就能交付脚本及提示词。有图片工具时制作匹配的首尾参考图。有已授权的 Flow 网页控制能力才提交生成。有可用视频、文件工具和渲染能力时完成剪辑。缺哪项就继续完成其余可行部分，写明实际完成到哪一步。用户只要策划时不提交生成。
+- **先试能力**　检查本地素材能否打开、已登录的目标项目能否操作、能否选择文件、下载和渲染。用户已授权给 Flow 的图片，先试一张并确认预览。先找现有工具和等效的已授权操作。明确区分“没有这个工具”“操作失败”和“尚未尝试”。不因一种方法不可用就提前收工。
 
 ## 1　锁定商品和卖点
 
-先写一句能核实的购买理由，“在〔使用场景〕，〔目标人群〕遇到〔具体阻碍〕，通过〔可见动作〕得到〔可见结果〕”。删掉未经证实的兼容性、性能、价格、认证和功效。不能由外壳推断型号。来源有冲突时并列差异，先做不依赖争议参数的部分。
+先写一句能核实的购买理由，“在〔使用场景〕，〔目标人群〕遇到〔具体阻碍〕，通过〔可见动作〕得到〔可见结果〕”。删掉未经证实的兼容性、性能、价格、认证和功效。不能由外壳推断型号。文件夹、包装、说明书、实拍接口和片中字幕需对应同一款。DisplayPort 与 HDMI 不可混用。异型号参考图先隔离，有证据证明部件相同后才可局部参考。来源有冲突时并列差异，先做不依赖争议参数的部分。
 
 给每条片建立一张连续性记录。固定主体轮廓、表面材质、颜色、刻字方向、零件数量、接口顺序、比例、左右手、演员衣着、桌面和光向。为每个镜头记录开始状态、唯一动作、结束状态、后续必须保留的变化。优先使用同款实拍或角度匹配的真实模型。推测重建的模型只作视觉参考。
 
@@ -43,13 +45,13 @@ description: "为实物商品制作或修改 Google Flow、Veo 和 TikTok 竖屏
 
 首帧和尾帧用同一演员、物体、焦距、照明和尺度。首帧留出真实运动距离，尾帧能看见动作已经完成。对准轮廓后先验证手的握点、接触方向、开口宽度和遮挡。参考图有字幕时另找干净素材。首尾都正确仍须检查中间动作。
 
-**每次用一个通用段加一个具体动作段。** 把方括号替换成已核实的可见特征。直接提供给用户可粘贴的完整英文文本。禁止把未替换的变量提交给平台。以下是一套可调整的构图模板。
+**每次用一个通用段加一个具体动作段。** 把方括号替换成已核实的可见特征。制作时自行补全并使用英文提示词。用户只要提示词时交付可粘贴的完整文本。禁止把未替换的变量提交给平台。以下是一套可调整的构图模板。
 
 ```text
 One continuous 9:16 live-action product demonstration. Match the provided [product reference] exactly in shape, finish, scale, markings and part count. Use [same actor, wardrobe, environment, light and camera angle]. Start with [visible initial state]. Keep [unchanging objects and earlier connections] fixed and visible. Perform only [one physically possible action, contact surface, travel direction and stop]. End with [visible final state and what stays attached]. Hold for half a second. Keep the camera steady during contact. Preserve natural occlusion, rigid geometry and consistent hand anatomy. No cuts, extra objects, invented logos, overlay text, speech or music.
 ```
 
-**完整动作示例，仅适用于已核实的双线转换器。** 不把接口、演员或商品名称带到其他品类。该例演示真人握持的具体程度。
+**完整动作示例，仅适用于已核实的 HDMI 加 USB-A 双线转换器。** 不把接口、演员或商品名称带到其他品类。该例演示真人握持的具体程度。
 
 ```text
 One continuous vertical 9:16 macro shot of the same silver laptop edge. The silver HDMI plug stays fully seated and motionless in the foreground. The adjacent rectangular USB-A socket starts empty. A single thumb rests on top of the rigid USB-A housing, with the supporting fingertip and cable strain relief just outside the right edge. The plug is already aligned with the socket. Thumb and housing advance as one along the socket axis. The metal tip disappears progressively behind the front rim. Stop at the housing shoulder. The thumb lifts away while both plugs remain connected. Hold the final state for half a second. Keep cable routing, markings, lighting and port spacing unchanged. No side entry, disconnect, finger passing through cable, extra plugs, cuts, captions or music.
@@ -59,11 +61,46 @@ One continuous vertical 9:16 macro shot of the same silver laptop edge. The silv
 
 ## 4　实际生成与续做
 
-1. 先检查目标盘空间和可写性。若有用户指定的外置盘，优先把新工程、下载和输出放在那里。原始文件只读，各版本分开。只用用户同意交给服务的参考图。
-2. 在 [Google Flow](https://flow.google.com/) 中核对登录账号、模型、可用帧控制、比例、输出数和预计积分。优先竖屏、一个动作一次输出一条，原片留前后余量。按实际界面选起止帧或素材参考，只有首帧可用就把终态写入提示词。用户指定的工具不能使用时如实报告，改变生成服务前先征得同意。
-3. 用户本次授权范围内才提交。对方收到文件不代表获得分享者的账号、积分或付款授权。没有授权时交付可提交的分镜包。使用接收方自己的登录状态，验证码和必要确认由账号本人完成。不在工程或交付包保存密钥、Cookie、密码。未经要求不充值、不发布、不对外发送。
-4. 每次提交登记 `项目 / 镜头 / 尝试号 / 参考图 / 模型 / 预计与实际积分 / 任务标识 / 状态 / 本地文件 / 失败原因`。进度依次为 `draft → submitted → generating → downloaded → accepted`。状态不明标 `unknown`，先查作品区，避免重复扣分。失败标 `rejected`，只改失败的约束。相同问题连续出现时优先换真实素材或分层合成，在预算耗尽前停止重试。
-5. 首次先做最容易穿模或变形的动作。若必须接上一镜，先做上一镜的稳定终态。预览合格后下载原片，实际解码再记录成功。禁止把排队、已写提示词或下载缩略图报告成已生成视频。
+### 4.1　核实现场
+
+1. 检查系统盘和目标盘空间、挂载和读写权限。优先使用用户指定的外置 SSD。原件只读，下载和导出用新目录。远端浏览器未必能看见本机路径，先核实素材所在的位置。不要在未挂载的盘名下新建同名空目录。
+2. 打开用户指定的 [Flow](https://flow.google.com/) 项目，核对项目名或链接、登录身份、已有媒体、历史任务和本地下载。复用能确认的同款同镜素材。已有成片先验收，已有合格原片直接剪。不要为续做另建工程或换账号。
+3. 按分镜逐项登记画面来源。区分必需的首尾帧、可选尾帧、可从同一条原片连续截取的动作和真正缺失的镜头。比如上一段自然完成插接后紧接着松手，可从同一条素材取后续 15 帧，用前先确认动作和分镜吻合。缺参考时优先找同款实拍、模型或相邻镜头的清晰帧。若用项目内图片生成补帧，先核价、核授权，生成后目检再使用。不能靠图名认定商品真实或图片已通过。
+4. 在有权把指定素材送往该项目的前提下操作。先核对实际模型、模式、画幅、输出数、单价、剩余额度和本轮授权。没有授权的付费操作先不提交，其他准备继续做。欠缺授权时一次说明具体用途、数量和预计上限。只用本人授权的账号现有额度，不自动充值、换服务、公开分享或外发。模板、历史截图和其他人的同意均不能代替本次授权。
+
+### 4.2　实测上传，先一张再继续
+
+1. 若项目中已有图片，直接检查预览并放入对应槽位。否则先选一张确实需要的、已核对且获准上传的干净图片。排除异款、内部说明和本地报告。不要全选未核对的目录。
+2. 在当前客户端使用**文件选择器**。先查该环境的上传说明。若暴露的是带有 `waitForEvent` 的浏览器工具，先监听 `filechooser`，再点击刚从页面确认的文件输入控件或“上传媒体”，取得选择器后用 `setFiles` 传入浏览器所在电脑可读的绝对文件路径。只有 `isMultiple()` 为真且当前入口允许批量入库时才一次传多张。下例只适用于提供这些接口的工具，`tab`、`uploadControl` 和 `approvedPath` 都须先从现场取得。不要在网页控制台运行。
+
+```javascript
+async function selectFrame(tab, uploadControl, approvedPath) {
+  const [picker] = await Promise.all([
+    tab.playwright.waitForEvent("filechooser", {timeout: 10000}),
+    uploadControl.click({timeout: 8000})
+  ])
+  await picker.setFiles([approvedPath])
+}
+```
+
+3. 等待上传结束。核对项目中新增的缩略图和文件名，实际放入“开始帧”或“结束帧”，再次核对槽位预览、朝向和裁切。入库与选中是两步。首张通过后自己继续处理剩余所需素材。若超时，先查媒体库是否已收到，再决定是否重试。
+4. 如果当前工具未提供选择器或点击后打开了系统窗口，在客户端允许且有桌面操作权限时使用可见的原生文件对话框。macOS 确认“打开”窗口后用 ⇧⌘G 定位文件，核对选中的文件名再点“打开”。Windows 使用“文件名”框指定完整路径。若界面和工具都支持，也可从已授权位置拖放到可见的目标区域。遇到明确的权限拒绝应遵守，禁止注入网页脚本、读取登录凭据、绕开限制或自行修改安全设置。
+5. **按真实报错分流。** 找不到文件先查挂载、读权限和运行机器。未触发选择器先查是否点到了媒体库而非上传控件。若使用 ChatGPT 的 Chrome 扩展且明确报文件网址权限不足，按[官方上传说明](https://learn.chatgpt.com/docs/chrome-extension#upload-files)提示用户在该 Chrome 资料的“管理扩展程序 → ChatGPT → 详情”中决定是否允许访问文件网址，授权后重新发起同一浏览器任务。该设置仅适用于相应扩展，不套用到内置浏览器。不要将某个工具缺少权限推断成登录 Google 后一律不能上传。
+6. 现有授权方式都走不通时，写明卡在本机路径、选择器、上传、项目入库或槽位的哪一步，以及实际看到的错误。完成仍可做的剪辑和备料，保存断点，只要求一次必需的最小操作。不要许诺退出对话后自动运行。恢复后先核实现场，再从缺项继续。
+
+**可选本地整理工具**　遇到批量命名的图片时可检查 [prepare_upload.py 源代码](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/prepare_upload.py)，用 Python 3.9+ 和 FFmpeg 执行。示例中的型号、镜头数和目录要替换成实际值。工具不可用时直接核对原图继续。
+
+```bash
+python3 prepare_upload.py --source "upload_to_flow" --sku DEMO --shots 9 --out "review-01"
+```
+
+只复制能解码的标准命名候选图到新目录的 `frames/`，例如 `S01_start.png` 和 `S05_end.jpg`。打开本地 `report.json` 查看候选路径、空槽和排除原因。空槽不一定要补。程序不会判断图中商品、授权、登录或上传。不要把包含本地路径的报告送入 Flow。
+
+### 4.3　生成、避免重复提交、下载
+
+1. 在“视频”模式选实际支持的[首尾帧或素材参考](https://support.google.com/flow/answer/16353334)。按本单使用竖屏和已选模型，通常每次只出一条。只有首帧时明确终态。先做最容易穿模的动作，必要时先做好上一镜的稳定终态。通过后接着做剩余镜头，无须逐镜等用户确认。
+2. 在本地保存每次尝试的项目、镜头号、版本、参考图、模型、允许上限、预计与实际消耗、任务标识、状态、文件、选取区间和拒收原因，不保存账号秘密。提交前登记，点击后核对作品区。状态依次为 `draft → submitted → generating → downloaded → accepted`。有疑问标 `unknown`，先查项目和记录，不能重复扣分。失败标 `rejected`，改明确的失败项，重试也计入预算。相同问题反复出现时优先换经授权的真实素材或局部合成。
+3. 在当前任务中跟进到有明确结果。用项目的[下载按钮](https://support.google.com/flow/answer/16935308)保存原片。若客户端提供下载事件，先监听再点击。核对落盘文件可以完整解码，记录镜头号、版本和时间区间。ZIP 导入或文件名排序只用于整理素材。按分镜选择合格片段，不能把预览图、自动拼接的静音长片或任务链接当成成片。
 
 ## 5　逐帧修复与节奏
 
@@ -106,7 +143,7 @@ One continuous vertical 9:16 macro shot of the same silver laptop edge. The silv
 ffmpeg -n -i review.mp4 -an -vf "trim=start_frame=105:end_frame=165,setpts=3*(PTS-STARTPTS),fps=30" -c:v libx264 -pix_fmt yuv420p slow.mp4
 ```
 
-**交付口径**　给出能打开的文件、已完成的镜头、仍有问题的帧、已知积分和未核实项。用户需要完整成片时，有权限且能继续就继续执行。若条件只允许策划，给可直接复制使用的分镜、每镜提示词、首尾帧说明、字幕和节拍表，说明距离出片还缺什么。
+**把视频交到用户手里**　对默认 15 秒单独核实实际输出为 450 帧、30 fps、1080 × 1920，完整解码，检查约定音轨是否存在、能听见且踩点。确认字幕不遮主体、无穿模、镜头衔接正确。程序的 `visual_review: required` 表示仍需目检。若用户要求有音乐，静音预览不能报成最终交付。修好问题后重开最终文件，首行在当前会话附可播放的 MP4 或用户能打开的文件链接。在本机工作时可用客户端支持的本地文件链接，跨设备不能只发本机路径。另报时长、保存位置、已核实消耗与未验证项。未获授权不上传公共网盘、不发给第三方。未完成时说清实际断点，不把计划或演示素材算作交付。
 
 ## 附录　离线剪辑程序
 
