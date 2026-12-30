@@ -1,5 +1,5 @@
 """Offline 9:16 editor. Python 3.9+, FFmpeg with libass, libx264 and AAC."""
-import argparse, datetime, hashlib, json, math, re, shutil, subprocess, sys, unicodedata
+import argparse, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
 def require(ok, why):
@@ -37,6 +37,15 @@ def main():
     job = json.loads(Path(root/'plan.json').resolve().read_text(encoding='utf-8-sig'))
     shots = job['shots']
     require(isinstance(shots,list) and shots, 'Empty shots')
+    if opt.expect_frames is not None:
+        require(opt.expect_frames > 0, '--expect-frames must be a positive integer')
+        require(all(isinstance(s,dict) and type(s.get('frames')) is int and s['frames'] > 0
+                    for s in shots), 'Every shot needs a positive integer frame count')
+        planned = sum(s['frames'] for s in shots)
+        require(planned == opt.expect_frames,
+                f'Expected {opt.expect_frames} frames at 30 fps, plan.json specifies {planned}')
+    if opt.require_audio:
+        require(job.get('audio'), '--require-audio needs a non-silent mix file in plan.json (audio)')
     font = clean(job.get('font') or 'Arial').replace(',', ' ')
     ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 2',
            'ScaledBorderAndShadow: yes', '[V4+ Styles]',
@@ -82,7 +91,15 @@ def main():
         check += ['-af','ebur128=peak=true']
     data,log = run(check+['-fps_mode','passthrough']+progress)
     (out/'verify.log').write_text(log,encoding='utf8')
-    require(count(data)==total, 'Output frame count mismatch')
+    actual = count(data)
+    require(actual==total, f'Output frame count mismatch: expected {total}, decoded {actual}')
+    audio_status = 'missing'
+    if job.get('audio') is not None:
+        # Verify the actual encoded track. A signal check cannot rate volume or musical timing.
+        pcm,_ = run(['-i','review.mp4','-map','0:a:0','-ar','48000','-ac','2',
+                     '-af',f'atrim=end_sample={total*1600}','-f','s16le','pipe:1'])
+        require(len(pcm)==total*6400, 'Decoded audio does not cover the full timeline')
+        audio_status = 'silent' if pcm.count(b'\0') == len(pcm) else 'non_silent'
     step = max(1,math.ceil(total/30))
     cols = min(6,math.ceil(total/step))
     run(['-i','review.mp4','-vf',f"select='not(mod(n,{step}))',scale=180:320,tile={cols}x{math.ceil(total/step/cols)}:padding=2",'-frames:v','1','-q:v','2','overview.jpg'])
@@ -91,21 +108,27 @@ def main():
     with (out/'review.mp4').open('rb') as stream:
         for chunk in iter(lambda:stream.read(1048576),b''):
             digest.update(chunk)
-    report = dict(frames=total,seconds=total/30,sha256=digest.hexdigest(),alerts=alerts,visual_review='required')
+    report = dict(frames=actual,seconds=actual/30,sha256=digest.hexdigest(),alerts=alerts,
+                  audio_status=audio_status,visual_review='required')
     (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print(out, total, 'frames. Visual review required.')
+    require(not opt.require_audio or audio_status == 'non_silent',
+            f'--require-audio failed: decoded audio is {audio_status}. Check the mix in plan.json.')
     require(not alerts,'Black/freeze alerts in report.json. Inspect before delivery.')
 
 if __name__=='__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('project',type=Path)
-    cli.add_argument('--ffmpeg',default='ffmpeg')
+    cli.add_argument('--ffmpeg',default=os.environ.get('FFMPEG') or 'ffmpeg',
+                     help='FFmpeg executable (default: FFMPEG environment variable, then PATH)')
+    cli.add_argument('--expect-frames',type=int,help='Require this exact frame count (450 for 15 s)')
+    cli.add_argument('--require-audio',action='store_true',help='Reject missing or silent output audio')
     opt = cli.parse_args()
     try:
         root = opt.project.resolve()
         require(root in (root/'plan.json').resolve().parents and (root/'plan.json').is_file(), 'Missing or invalid plan.json')
         out = root/datetime.datetime.now().strftime('render-%Y%m%d-%H%M%S-%f')
-        require(shutil.which(opt.ffmpeg),'FFmpeg not found. Set --ffmpeg.')
+        require(shutil.which(opt.ffmpeg),'FFmpeg not found. Set --ffmpeg or FFMPEG to its executable.')
         ff = str(Path(shutil.which(opt.ffmpeg)).resolve())
         out.mkdir()
         main()
