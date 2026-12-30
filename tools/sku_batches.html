@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'">
+<title>京东商品链接分批 · CYJON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23121b18'/%3E%3Cpath fill='%23bcf952' d='M3 27 14 9h7L10 27Zm12 0L26 9h7L22 27Z'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#18231f;--muted:#50625a;--line:#d9e2dc;--lemon:#c7fb6b;--jade:#216244}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(920px,92%);margin:auto;padding:0 0 4rem}
+nav,section,footer,.flex,.actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}nav,section,footer,.flex{justify-content:space-between}
+nav{padding:1.25rem 0;border-bottom:1px solid var(--line);font-size:.875rem;color:var(--muted)}nav b{font:800 1.18rem system-ui;letter-spacing:.04em;color:var(--ink)}nav b::before{content:"";display:inline-block;width:1.6rem;height:.84rem;transform:skew(-30deg);background:linear-gradient(90deg,#76aa2f 40%,transparent 40% 60%,#18231f 60%);margin:0 .66rem 0 .3rem}
+header{padding:2.2rem 0 1.8rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.95rem,5vw,3.15rem);letter-spacing:-.04em;line-height:1.3}h2{font-size:1.15rem}header p{margin-top:.6rem;color:var(--muted)}
+article,.well,details{border-radius:1rem;border:1px solid var(--line);background:#fff;padding:clamp(1rem,3vw,1.5rem);margin-bottom:1rem}
+section{margin:2rem 0 1rem}
+input,textarea,button,select{font:inherit;color:inherit}
+textarea,input[type=search],select{padding:.72rem .9rem;background:#fbfcfa;border:1px solid #c8d3cc;border-radius:.65rem;max-width:100%}
+textarea{display:block;width:100%;min-height:11rem;resize:vertical;margin:1rem 0}
+.actions{gap:.57rem}.actions.end{margin-top:1rem}button,select{padding:.64rem .95rem;border-radius:.62rem;cursor:pointer;font-weight:550;font-size:.92rem;line-height:1.45;min-height:42px}
+button{border:1px solid var(--line);background:white}button:hover,summary:hover{color:var(--jade)}button[aria-pressed=true],.primary{background:var(--ink);color:var(--lemon);border-color:var(--ink)}.primary:hover,button[aria-pressed=true]:hover{background:#274838;color:white}
+button:disabled{opacity:.46;cursor:default}small,.small,footer{font-size:.89rem;color:var(--muted)}strong{font-weight:630}
+:focus-visible{outline:3px solid #52871f;outline-offset:3px}
+label,summary{cursor:pointer}summary{font-weight:600}summary::marker{color:var(--jade)}
+.badge{padding:.24rem .6rem;border-radius:.5rem;background:#edf6df;color:#345d25;font-size:.88rem}details>div{margin-top:.8rem}
+details p{margin-top:.65rem}p,span,li,summary{overflow-wrap:anywhere}
+mark{background:#fbe2be;color:#883913;border-radius:.22rem;padding:0 1px}
+.check{display:flex;align-items:baseline;gap:.65rem;padding:.7rem 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:1rem;height:1rem;accent-color:var(--jade);flex-shrink:0}.check:last-child{border:0}
+.check:has(:checked){color:var(--jade)}
+.result{white-space:pre-wrap;word-break:break-word;padding:1rem;border-radius:.7rem;background:#f4f6f2;margin:1rem 0;max-height:25rem;overflow:auto}
+label.select{display:flex;align-items:center;gap:.45rem}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}.batch[open]{border-color:#becdc3}.batch.done{background:#f4f9ea}.batch code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.8 ui-monospace,monospace}
+#notice{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);border-radius:.8rem;background:var(--ink);color:white;padding:.6rem 1rem;max-width:94%;width:max-content;text-align:center;z-index:2;box-shadow:0 5px 25px #0001}
+#notice:empty,[hidden]{display:none!important}.meta{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media(max-width:540px){header{padding:1.5rem 0}nav{font-size:.8rem}.actions{gap:.48rem}button,select{padding:.58rem .73rem}textarea{min-height:9rem}input[type=search]{width:100%}}
+</style></head>
+<body><main><nav><b>CYJON</b><span>店小秘 · 导入准备</span></nav>
+<header><h1>京东商品链接分批</h1><p>把京东商品网址或 SKU 整理为标准链接。按批次复制到店小秘，导入后再标记进度。</p></header>
+<article><div class="flex"><h2><label for="raw">商品清单</label></h2><label class="select">每批条数<select id="batchSize"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>50</option></select></label></div>
+<textarea id="raw" placeholder="粘贴京东商品链接、包含 data-skuid 的网页片段，或每行一个 8 至 18 位 SKU。" maxlength="900000" autocomplete="off" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" id="parse">提取并去重</button><button id="clear">清空输入</button></div>
+<p class="meta">只粘贴商品资料，请勿放入聊天或订单记录。重新粘贴相同顺序的清单后可恢复已标记批次。</p></article>
+<div id="result" aria-live="polite"></div>
+<footer>CYJON · 浏览器内处理<span>只在本浏览器保存批次标记</span></footer>
+<div id="notice" role="status"></div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function make(tag,text='',cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+function action(label,fn,cls=''){const b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
+let timer;function notify(msg){byId('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>byId('notice').textContent='',2800)}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);notify('已复制到剪贴板');return}
+ catch{const temp=make('textarea');temp.value=value;temp.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}finally{temp.remove()}if(ok)notify('已复制到剪贴板');else window.prompt('请手动复制下方内容',value)}
+}
+function loadFlags(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(v)?v:[])}catch{return new Set()}}
+function saveFlags(key,flags){try{if(flags.size)localStorage.setItem(key,JSON.stringify([...flags]));else localStorage.removeItem(key)}catch{notify('当前浏览器限制了保存，进度仅在本页保留。')}}
+
+const box=byId('raw'),out=byId('result'),size=byId('batchSize');
+function readIDs(raw){
+ const list=[];
+ const pattern=/(?:^|[^A-Za-z0-9._-])(?:item(?:\.m)?\.jd\.com\/(?:product\/)?(\d{8,18})\.html(?![\w.-])|data-skuid\s*=\s*["']?(\d{8,18})(?!\d))|^[ \t]*(\d{8,18})[ \t]*$/gim;
+ for(const match of raw.matchAll(pattern)){list.push(match[1]||match[2]||match[3])}
+ return list
+}
+function listCode(s){
+ let a=5381,b=2166136261;for(const c of s){a=(Math.imul(a,33)^c.charCodeAt(0))>>>0;b=Math.imul(b^c.charCodeAt(0),16777619)>>>0}
+ return a.toString(36)+'-'+b.toString(36)
+}
+function parse(){
+ const items=readIDs(box.value),unique=[...new Set(items)],n=Number(size.value);
+ out.replaceChildren();
+ if(!unique.length){out.append(make('p','没有找到可识别的商品编号，请检查链接或每行输入一个 SKU。','well'));return}
+ const parts=[];for(let i=0;i<unique.length;i+=n)parts.push(unique.slice(i,i+n).map(id=>'https://item.jd.com/'+id+'.html').join('\n'));
+ const key='local-kit:dxm:v1:'+listCode(n+'|'+unique.join(',')),done=new Set([...loadFlags(key)].filter(i=>Number.isInteger(i)&&i>0&&i<=parts.length));
+ const summary=make('section'),caption=make('h2'),stats=make('p','','meta');
+ function counts(){caption.textContent='已完成 '+done.size+' / '+parts.length+' 批';stats.textContent='共 '+unique.length+' 个商品，去掉了 '+(items.length-unique.length)+' 个重复编号。'}
+ const reset=action('重置本清单进度',()=>{if(confirm('清空这份清单的批次标记？')){done.clear();saveFlags(key,done);parse()}});
+ summary.append(caption,reset);out.append(stats,summary);counts();
+ parts.forEach((links,index)=>{
+   const card=make('details','','batch'),title=make('summary'),id=index+1;
+   const area=make('div'),codes=make('code',links),tools=make('div','','actions end');
+   const toggle=action('',()=>{if(done.has(id))done.delete(id);else done.add(id);saveFlags(key,done);style();counts()});
+   function style(){const flag=done.has(id);toggle.textContent=flag?'撤销完成':'标为已导入';title.textContent='第 '+id+' 批　'+links.split('\n').length+' 条'+(flag?'　· 已导入':'');card.classList.toggle('done',flag)}
+   tools.append(action('复制本批链接',()=>copyText(links),'primary'),toggle);
+   area.append(tools,codes);codes.classList.add('result');card.append(title,area);out.append(card);style();card.open=id===1;
+ });
+}
+byId('parse').onclick=parse;
+byId('clear').onclick=()=>{box.value='';out.replaceChildren();box.focus()};
+box.oninput=()=>out.replaceChildren();size.onchange=()=>{if(box.value.trim())parse()};
+
+</script></body></html>
