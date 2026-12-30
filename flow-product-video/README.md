@@ -2,12 +2,24 @@
 
 [下载独立工具包](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip) · [查看程序](./photo_studio.mjs) · [查看完整流程](./SKILL.md)
 
-## 复制给接收方的 AI
+## 一句话加一张商品图
 
-把下面这段话和**接收方自己的商品照片**发在一起。请选择能看图、访问文件和运行程序的 AI。程序不附带商品素材、账号、密钥或积分。
+把自己的商品图和下一句发在同一条消息里。接收方的 AI 需要能联网、看图、读写文件、运行程序并操作已授权的浏览器。
 
 ```text
-请读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md ，下载并解压文中的独立包，确认有 photo_studio.mjs。用你当前的视觉模型看我附的实拍图，按单图流程实际运行工具，生成白底 PNG、带贴图的 GLB 和 15 秒竖屏 MP4。对照原图核对结构、颜色、标志和比例，发现偏差就修改测量再渲染，检查后把三个文件直接发给我。说明哪些部位无法从照片确认。只用我的资料，不调用 Flow、不发布。
+请按 https://raw.githubusercontent.com/ainooo9/claude-skills/master/FLOW.md 加载技能，把附图上传到我自己的 Google Flow，用现有积分最多生成两段素材，剪成 15 秒竖屏商品视频发给我。
+```
+
+[完整制作提示词](../FLOW.md)会引导 AI 获取工具、核对本人项目、锁定商品外观、准备首尾帧、在 Flow 生成、下载和剪辑，最终交回视频、白底图和三维展示模型。
+
+已有登录时沿用接收者本人的账号。首次登录或验证由本人在浏览器内完成，别把密码或验证码发给 AI。上面这句话授权最多两次单条生成，包含失败重试，不包含充值。不同模型的积分单价可能不同，可将次数限制改为自己的积分上限。分享者的账号、素材和积分授权不随链接提供。
+
+## 本地展示片
+
+只想制作三维外观展示、不使用 Google Flow 时，才选下面这句。
+
+```text
+请读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md ，按单图流程用当前视觉模型和我的照片，生成并核对白底 PNG、带贴图的 GLB 和 15 秒本地竖屏展示片，不调用 Flow。
 ```
 
 ## 本地直接运行
