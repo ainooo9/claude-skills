@@ -38,14 +38,20 @@ def decodes(ff, data, ext):
 
 
 def sku_conflict(path, sku):
-    # Explicit SKU labels or numeric model prefixes in product folders only.
-    # No inference about the product shown inside an unlabeled image.
-    tag = re.search(r"(?:^|[_ -])sku[ _-]*([a-z0-9]+)(?=[_. -]|$)", path.name, re.I)
-    if tag and tag[1].casefold() != sku.casefold():
+    # Keep explicit model labels intact, including hyphenated identifiers.
+    tags = re.findall(r"(?:^|[_ -])sku[ _-]*([a-z0-9]+(?:-[a-z0-9]+)*)(?=[_. -]|$)",
+                      path.name, re.I | re.ASCII)
+    if any(tag.casefold() != sku.casefold() for tag in tags):
         return True
     if not sku.isdecimal():
         return False
-    numbers = re.findall(r"(?:^|[_ -])(\d{4,6})(?=[_. -]|$)", path.name)
+    # Ignore dates and common video sizes without masking adjacent model numbers.
+    name = re.sub(r"(?<!\d)(?:19|20)\d\d[-_.](?:0?[1-9]|1[0-2])[-_.](?:0?[1-9]|[12]\d|3[01])(?!\d)",
+                  " ", path.name)
+    for w, h in ((480, 640), (540, 960), (720, 1280), (1080, 1080), (1080, 1350),
+                 (1080, 1920), (1440, 2560), (2160, 3840), (2160, 4096), (4320, 7680)):
+        name = re.sub(rf"(?<!\d)(?:{w}[xX×_ -]{h}|{h}[xX×_ -]{w})(?!\d)", " ", name)
+    numbers = re.findall(r"(?:^|[_ -])(\d{4,6})(?=[_. -]|$)", name)
     return any(n != sku for n in numbers)
 
 
@@ -110,21 +116,33 @@ def prepare(source, out, sku, shots, ff):
 
 
 def self_test(ff):
+    def check(ok, reason):
+        if not ok:
+            raise AssertionError(reason)
+
+    for name, sku, expected in (
+        ("2026-12-30", "7777", False), ("Project_1080_1920", "7777", False),
+        ("Project_1920x1080", "7777", False), ("SKU-DP-ABC-01", "DP-ABC-01", False),
+        ("sku-dp-abc-02", "DP-ABC-01", True), ("sku_8888", "7777", True),
+        ("8888-商品", "7777", True), ("ref_real_8888_usba.jpg", "7777", True),
+        ("7777_1080_1920", "7777", False), ("2026-12-30_1080_1920_8888", "7777", True)):
+        check(sku_conflict(Path(name), sku) == expected, "SKU check failed for " + name)
     png = base64.b64decode(
         "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAABAAAAAQBPJcTW"
         "AAAAE0lEQVR4nGNkqGfACliwCw9WCQBuugCdUIdhGwAAAABJRU5ErkJggg==")
     with tempfile.TemporaryDirectory() as tmp:
-        source, out = Path(tmp) / "图片 source", Path(tmp) / "review"
-        source.mkdir()
+        source, out = Path(tmp) / "2026-12-30" / "Project_1080_1920", Path(tmp) / "review"
+        source.mkdir(parents=True)
         for name in ("S01_start.png", "S02_START.PNG", "S02_start.jpg", "ref_8888.png",
                      "ref_real.png", "S09_end.png", "S03_end.jpg", "notes.txt"):
             (source / name).write_bytes(png)
         (source / "S01_end.png").write_bytes(b"broken")
         result = prepare(source, out, "7777", 3, ff)
-        assert result == json.loads((out / "report.json").read_text(encoding="utf-8"))
-        assert list(result["candidates"]) == ["S01_start"] and len(result["missing"]) == 5
-        assert len(result["excluded"]) == 8 and (out / "frames/S01_start.png").read_bytes() == png
-        assert sku_conflict(Path("sku_8888"), "7777")
+        check(result == json.loads((out / "report.json").read_text(encoding="utf-8")), "Report mismatch")
+        check(list(result["candidates"]) == ["S01_start"] and len(result["missing"]) == 5,
+              "Incorrect frame candidates or missing slots")
+        check(len(result["excluded"]) == 8 and (out / "frames/S01_start.png").read_bytes() == png,
+              "Incorrect exclusions or copied bytes")
         try:
             prepare(source, out, "7777", 3, ff)
         except FileExistsError:
