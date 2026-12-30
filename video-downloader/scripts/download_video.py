@@ -2,6 +2,7 @@
 """Save one authorized public video via local yt-dlp. No installation or login."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -41,15 +42,17 @@ def main():
     parser.add_argument("-a", "--audio-only", action="store_true", help="Extract MP3 instead of video")
     parser.add_argument("--list-formats", action="store_true", help="Inspect only, without downloading")
     args = parser.parse_args()
-    tool = shutil.which("yt-dlp")
+    tool = shutil.which(os.environ.get("YT_DLP") or "yt-dlp")
     if not tool:
         parser.error("yt-dlp missing. See https://github.com/yt-dlp/yt-dlp#installation")
-    cmd = [tool, "--ignore-config", "--no-plugin-dirs", "--no-playlist", "-I", "1",
+    cmd = [str(Path(tool).resolve()), "--ignore-config", "--no-plugin-dirs", "--no-playlist", "-I", "1",
            "--no-overwrites", "--socket-timeout", "20", "--retries", "2"]
     if args.list_formats:
         return subprocess.run(cmd + ["-F", "--", args.url]).returncode
-    if not shutil.which("ffmpeg"):
+    ff = shutil.which(os.environ.get("FFMPEG") or "ffmpeg")
+    if not ff:
         parser.error("FFmpeg missing. Install it for merging and conversion, or use --list-formats.")
+    cmd += ["--ffmpeg-location", str(Path(ff).resolve())]
     ext = "mp3" if args.audio_only else args.format
     if args.audio_only:
         cmd += ["-x", "--audio-format", "mp3", "--audio-quality", "0"]
