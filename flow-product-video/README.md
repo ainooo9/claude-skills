@@ -2,6 +2,14 @@
 
 在存有素材的电脑上打开能操作浏览器、访问本机文件并运行剪辑工具的 AI。已有项目就在原对话发第一段。做新片时发第二段，并附上产品图或素材目录、产品用途和允许使用的积分上限。只有文字对话能力时可以用来策划。
 
+## 把这个技能发给别人的 AI
+
+[下载独立技能包](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)。包内有技能正文和筛图、备稿、导入、节拍检查、剪辑、自检工具。支持上传自定义技能的客户端导入这个 ZIP；支持项目目录的客户端解压并保留整层 `flow-product-video/`。例如 Claude Code 放在项目的 `.claude/skills/` 下，Codex 放在 `.agents/skills/` 下。只用一次也可以把链接和任务直接发到能读文件、运行程序的 AI 会话。网页版或云端会话需要能访问素材和已登录的 Flow 项目才可代操作。参见 [Agent Skills 格式](https://agentskills.io/specification)、[Claude Code 项目技能](https://code.claude.com/docs/en/skills)和 [Codex 技能](https://developers.openai.com/codex/skills/)。
+
+```text
+读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md ，使用里面的独立工具包。用我提供的商品资料和我授权的 Google Flow 项目完成 15 秒竖屏商品视频。按当前 AI 实际拥有的浏览器工具操作，沿用本次积分预算，检查后把 MP4 发给我。
+```
+
 ## 已有工程从中断处继续
 
 ```text
@@ -22,7 +30,7 @@
 
 ## 新电脑第一次出片
 
-让 AI 先用本地测试素材验证剪辑和导出，确认浏览器能操作已有项目，避免等花完积分才发现无法出片。已具备剪辑能力时直接使用，无须配置全套工具。如果需要本仓库的程序，AI 可下载[完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip)，检查后在根目录执行 `python3 tools/verify.py --only flow`。缺少 FFmpeg 时先找可信的现有程序，需要补装时见[本地配置](../tools/README.md#缺少依赖时)。不要求安装 yt-dlp、Orca 或其他无关软件。测试不操作 Flow。
+让 AI 先用本地测试素材验证剪辑和导出，确认浏览器能操作已有项目，避免等花完积分才发现无法出片。已具备剪辑能力时直接使用，无须配置全套工具。如果需要本地工具，AI 可取用上方独立技能包，在解压后的技能目录执行 `python3 tools/verify.py --only flow`。缺少 FFmpeg 时先找可信的现有程序，需要补装时见[本地配置](../tools/README.md#缺少依赖时)。不要求安装 yt-dlp、Orca 或其他无关软件。测试不操作 Flow。
 
 接收者如同意，可追加“缺少 FFmpeg 时，允许你按说明只在本次工程下下载并校验固定版本，不改系统设置”。分享者无法代替接收者授权。使用现有积分时另说明本次预算。
 
