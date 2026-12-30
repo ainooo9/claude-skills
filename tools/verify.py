@@ -85,11 +85,46 @@ def sample(dest, flip=False):
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", dest)
 
 
+def photo_check(folder, skill):
+    """Exercise the offline studio on a disposable box and bent cable, never a user's photo."""
+    node = executable("node")
+    if not node:
+        print("Single-photo test unavailable (Node.js missing). Flow tools still work.")
+        return
+    tool = skill / "photo_studio.mjs"
+    raw = folder / "接口 test.png"
+    run(FF, "-v", "error", "-f", "lavfi", "-i",
+        "color=0x7C8084:s=640x480,drawbox=x=64:y=144:w=192:h=192:color=0x234599:t=fill",
+        "-frames:v", "1", "-threads", "1", raw)
+    shape = dict(product="Geometry check", uncertain=["rear"], parts=[
+        dict(name="plug", axis="x", shape="box", depth=0.4, rows=[[100,300,700],[400,300,700]]),
+        dict(name="cord", shape="tube", path=[[400,500,27],[600,500,27],[720,550,27],[900,700,27]])])
+    spec = folder / "shape.json"
+    spec.write_text(json.dumps(shape), encoding="utf-8")
+    out = folder / "模型 check"
+    command = [node, tool, raw, "--ffmpeg", FF, "--spec", spec, "--out", out, "--no-text"]
+    run(*command)
+    report = json.loads((out / "report.json").read_text(encoding="utf-8"))
+    model = (out / "product.glb").read_bytes()
+    need(model[:4] == b"glTF" and int.from_bytes(model[8:12], "little") == len(model), "Invalid model")
+    need(report["video"]["frames"] == 450 and report["video"]["decoded"] and report["triangles"] > 0,
+         "Incomplete photo render")
+    for filename in ("product.glb", "white.png", "review.jpg", "showcase.mp4"):
+        need(hashlib.sha256((out / filename).read_bytes()).hexdigest() == report["sha256"][filename],
+             "Mismatched photo export")
+    run(*command, negative=True)
+    shape["source_sha256"] = "0" * 64
+    spec.write_text(json.dumps(shape), encoding="utf-8")
+    run(node, tool, raw, "--ffmpeg", FF, "--spec", spec, "--out", folder / "wrong", negative=True)
+    need(not (folder / "wrong" / "product.glb").exists(), "Accepted different photo")
+
+
 def media(folder):
     # Single-file users and ZIP users must receive the same renderer.
     skill = BASE.parent / "flow-product-video"
     if not (skill / "SKILL.md").is_file():
         skill = BASE.parent  # Standalone ZIP: SKILL.md and tools/ are siblings.
+    photo_check(folder, skill)
     guide = (skill / "SKILL.md").read_text(encoding="utf-8")
     embedded = guide.split("```python\n")[1].split("```")[0]
     need(embedded == (BASE/"render.py").read_text(encoding="utf-8"), "Guide/renderer versions differ")
@@ -307,7 +342,7 @@ def main():
         folder = Path(d).resolve()
         ENV.update(TMPDIR=str(folder), TEMP=str(folder), TMP=str(folder))
         if selected("flow"):
-            jobs.append(("frame staging, ZIP, audio cues, edit, decode", partial(media, folder),
+            jobs.append(("photo studio if Node present, frame staging, ZIP, audio cues, edit, decode", partial(media, folder),
                          None if FF else "ffmpeg"))
         if selected("download"):
             missing = [name for name, found in (("ffmpeg", FF), ("yt-dlp", ytdlp)) if not found]
