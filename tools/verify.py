@@ -86,6 +86,7 @@ def sample(dest, flip=False):
 
 
 def media(folder):
+    run(PY, "-B", BASE.parent / "flow-product-video/prepare_upload.py", "--self-test")
     for name in ("flow_import", "beat_check"):
         script(name, "--selftest")
     first, second = folder/"first.mp4", folder/"second.mp4"
@@ -164,7 +165,7 @@ def main():
         jobs.append(("Orca local status", partial(orca, opt.orca), None))
     with tempfile.TemporaryDirectory(prefix="tool-check-") as d:
         folder = Path(d).resolve()
-        jobs.extend([("ZIP, audio cues, edit, decode", partial(media, folder), None if FF else "ffmpeg"),
+        jobs.extend([("frame staging, ZIP, audio cues, edit, decode", partial(media, folder), None if FF else "ffmpeg"),
                      ("loopback download", partial(downloader, folder),
                       "ffmpeg" if not FF else None if shutil.which("yt-dlp") else "yt-dlp")])
         failed, skipped = [], []
