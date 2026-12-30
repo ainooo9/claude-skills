@@ -1,145 +1,84 @@
 #!/usr/bin/env python3
-"""
-YouTube Video Downloader
-Downloads videos from YouTube with customizable quality and format options.
-"""
-
+"""Save one authorized public video via local yt-dlp. No installation or login."""
 import argparse
-import sys
-import subprocess
 import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urlsplit
 
 
-def check_yt_dlp():
-    """Check if yt-dlp is installed, install if not."""
+def public_url(value):
     try:
-        subprocess.run(["yt-dlp", "--version"], capture_output=True, check=True)
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print("yt-dlp not found. Installing...")
-        subprocess.run([sys.executable, "-m", "pip", "install", "--break-system-packages", "yt-dlp"], check=True)
+        parsed = urlsplit(value)
+        if (parsed.scheme in ("http", "https") and parsed.hostname
+                and parsed.username is None and not any(c.isspace() for c in value)):
+            return value
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("Use one public HTTP(S) video URL without credentials")
 
 
-def get_video_info(url):
-    """Get information about the video without downloading."""
-    result = subprocess.run(
-        ["yt-dlp", "--dump-json", "--no-playlist", url],
-        capture_output=True,
-        text=True,
-        check=True
-    )
-    return json.loads(result.stdout)
-
-
-def download_video(url, output_path="/mnt/user-data/outputs", quality="best", format_type="mp4", audio_only=False):
-    """
-    Download a YouTube video.
-    
-    Args:
-        url: YouTube video URL
-        output_path: Directory to save the video
-        quality: Quality setting (best, 1080p, 720p, 480p, 360p, worst)
-        format_type: Output format (mp4, webm, mkv, etc.)
-        audio_only: Download only audio (mp3)
-    """
-    check_yt_dlp()
-    
-    # Build command
-    cmd = ["yt-dlp"]
-    
-    if audio_only:
-        cmd.extend([
-            "-x",  # Extract audio
-            "--audio-format", "mp3",
-            "--audio-quality", "0",  # Best quality
-        ])
-    else:
-        # Video quality settings
-        if quality == "best":
-            format_string = "bestvideo+bestaudio/best"
-        elif quality == "worst":
-            format_string = "worstvideo+worstaudio/worst"
-        else:
-            # Specific resolution (e.g., 1080p, 720p)
-            height = quality.replace("p", "")
-            format_string = f"bestvideo[height<={height}]+bestaudio/best[height<={height}]"
-        
-        cmd.extend([
-            "-f", format_string,
-            "--merge-output-format", format_type,
-        ])
-    
-    # Output template
-    cmd.extend([
-        "-o", f"{output_path}/%(title)s.%(ext)s",
-        "--no-playlist",  # Don't download playlists by default
-    ])
-    
-    cmd.append(url)
-    
-    print(f"Downloading from: {url}")
-    print(f"Quality: {quality}")
-    print(f"Format: {'mp3 (audio only)' if audio_only else format_type}")
-    print(f"Output: {output_path}\n")
-    
-    try:
-        # Get video info first
-        info = get_video_info(url)
-        print(f"Title: {info.get('title', 'Unknown')}")
-        print(f"Duration: {info.get('duration', 0) // 60}:{info.get('duration', 0) % 60:02d}")
-        print(f"Uploader: {info.get('uploader', 'Unknown')}\n")
-        
-        # Download the video
-        subprocess.run(cmd, check=True)
-        print(f"\n✅ Download complete!")
-        return True
-    except subprocess.CalledProcessError as e:
-        print(f"\n❌ Error downloading video: {e}")
-        return False
-    except Exception as e:
-        print(f"\n❌ Error: {e}")
-        return False
+def video_format(quality):
+    if quality in ("best", "worst"):
+        return f"{quality}video*+{quality}audio/{quality}/{quality}video"
+    # A strict ceiling cannot be verified for a source with unknown height.
+    limit = f"[height<={int(quality[:-1])}]"
+    return f"bv*{limit}+ba/b{limit}/bv{limit}"
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Download YouTube videos with customizable quality and format"
-    )
-    parser.add_argument("url", help="YouTube video URL")
-    parser.add_argument(
-        "-o", "--output",
-        default="/mnt/user-data/outputs",
-        help="Output directory (default: /mnt/user-data/outputs)"
-    )
-    parser.add_argument(
-        "-q", "--quality",
-        default="best",
-        choices=["best", "1080p", "720p", "480p", "360p", "worst"],
-        help="Video quality (default: best)"
-    )
-    parser.add_argument(
-        "-f", "--format",
-        default="mp4",
-        choices=["mp4", "webm", "mkv"],
-        help="Video format (default: mp4)"
-    )
-    parser.add_argument(
-        "-a", "--audio-only",
-        action="store_true",
-        help="Download only audio as MP3"
-    )
-    
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", type=public_url)
+    parser.add_argument("-o", "--output", type=Path, default=Path("downloads"),
+                        help="Parent folder for a new subdirectory (default: ./downloads)")
+    parser.add_argument("-q", "--quality", default="best",
+                        choices=["best", "2160p", "1440p", "1080p", "720p", "480p", "360p", "worst"],
+                        help="Select by source height. Does not resize video.")
+    parser.add_argument("-f", "--format", default="mp4", choices=["mp4", "webm", "mkv"])
+    parser.add_argument("-a", "--audio-only", action="store_true", help="Extract MP3 instead of video")
+    parser.add_argument("--list-formats", action="store_true", help="Inspect only, without downloading")
     args = parser.parse_args()
-    
-    success = download_video(
-        url=args.url,
-        output_path=args.output,
-        quality=args.quality,
-        format_type=args.format,
-        audio_only=args.audio_only
-    )
-    
-    sys.exit(0 if success else 1)
+    tool = shutil.which("yt-dlp")
+    if not tool:
+        parser.error("yt-dlp missing. See https://github.com/yt-dlp/yt-dlp#installation")
+    cmd = [tool, "--ignore-config", "--no-plugin-dirs", "--no-playlist", "-I", "1",
+           "--no-overwrites", "--socket-timeout", "20", "--retries", "2"]
+    if args.list_formats:
+        return subprocess.run(cmd + ["-F", "--", args.url]).returncode
+    if not shutil.which("ffmpeg"):
+        parser.error("FFmpeg missing. Install it for merging and conversion, or use --list-formats.")
+    ext = "mp3" if args.audio_only else args.format
+    if args.audio_only:
+        cmd += ["-x", "--audio-format", "mp3", "--audio-quality", "0"]
+    else:
+        cmd += ["-f", video_format(args.quality), "--merge-output-format", ext, "--remux-video", ext]
+
+    base = args.output.expanduser().resolve()
+    base.mkdir(parents=True, exist_ok=True)
+    dest = Path(tempfile.mkdtemp(prefix="video-", dir=str(base)))
+    print("Directory:", dest, flush=True)
+    # Isolate each attempt. A previous download can never count as a new success.
+    cmd += ["--windows-filenames", "-o", "%(title).90s [%(id).60s].%(ext)s",
+            "--print", "after_move:%(filepath)j", "--no-simulate", "--", args.url]
+    proc = subprocess.run(cmd, cwd=dest, stdout=subprocess.PIPE)
+    if proc.returncode:
+        return proc.returncode
+    paths = proc.stdout.splitlines()
+    if len(paths) != 1:
+        sys.exit("Expected one completed file. Check the output directory.")
+    path = (dest / json.loads(paths[0])).resolve()
+    if (path.parent != dest or not path.is_file() or not path.stat().st_size
+            or path.suffix.lower() != "." + ext):
+        sys.exit("No verified output in the requested format. Inspect the directory.")
+    print(path, path.stat().st_size, "bytes")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        sys.exit(f"Download failed: {exc}")
