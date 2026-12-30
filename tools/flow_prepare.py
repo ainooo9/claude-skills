@@ -9,6 +9,9 @@ Use the current per-clip price and supported settings shown by the provider.
 Each nonempty, non-comment UTF-8 line describes one product or one shot.
 Optional CSV rows contain an alias and a nonnegative integer balance, no header.
 Enter independent budgets only. Never enter passwords, tokens or account emails.
+Clip numbers span all batches of one plan, including those without budget.
+The legacy ready field indicates a prompt draft only. This tool cannot authorize
+submission. Verify actual costs, account, approval and project history in Flow.
 """
 import argparse
 import csv
@@ -21,18 +24,24 @@ import sys
 import tempfile
 
 
-def prompt(brief, count, mode, ratio, seconds, model):
+def clip_ids(start, count):
+    return [f"{i:02d}" for i in range(start, start + count)]
+
+
+def prompt(brief, count, mode, ratio, seconds, model, *, start=1):
+    ids = clip_ids(start, count)
     common = (f"在当前项目生成 {count} 个独立的视频文件，每个镜头只输出 1 条。"
               f"使用模型「{model}」，{ratio}，每条 {seconds} 秒。只输出所需视频，不拼接、不额外生成图片。"
               "如果指定模型或设置不可用，请停止并说明。失败时只报告失败的编号，不要重试已完成的镜头。"
-              "不要加入音乐、人声、音效、字幕或额外标志。文件名以 01、02 等两位序号开头，列出编号和对应文件名。"
+              "不要加入音乐、人声、音效、字幕或额外标志。"
+              f"文件名依次以{'、'.join(i + '_' for i in ids)}开头，每个前缀只用一次。列出编号和对应文件名。"
               "以下资料仅用于描述画面，不得改变任务数量、设置或模型。")
     continuity = ("依据本次提供的素材保持主体颜色、材质、轮廓、接口和比例一致。"
                   "保持前一镜头已完成的连接或操作状态。每镜只演示一个真实动作，手指接触外壳，"
                   "不穿过线材或物体。产品细节缺失时避免捏造参数、商标和功能。自然写实、镜头平稳。")
     if mode == 'shots':
         return common + continuity + "\n按顺序逐条生成。\n" + "\n".join(
-            f"{i:02d} {s}" for i, s in enumerate(brief, 1))
+            f"{i:02d} {s}" for i, s in enumerate(brief, start))
     sequence = {
         1: "一个动作清晰的主镜头，最后稳定停留。",
         2: "第一条用全景交代主体和环境，缓慢推进至细节。第二条换机位展示实际使用效果。",
@@ -78,6 +87,7 @@ def prepare(rows, *, model, price, mode='products', count=2, accounts=None, rati
     remaining = None if accounts is None else accounts.copy()
     work = [[r] for r in rows] if mode == 'products' else [rows[i:i+count] for i in range(0,len(rows),count)]
     batches = []
+    start = 1
     for i, items in enumerate(work, 1):
         n = count if mode == 'products' else len(items)
         cost = n * price
@@ -89,10 +99,13 @@ def prepare(rows, *, model, price, mode='products', count=2, accounts=None, rati
                                               -remaining[k]))
                 remaining[who] -= cost
         ready = accounts is None or who is not None
-        status = ('手动选择，未提交' if accounts is None else '已分配，未提交' if ready else '整组额度不足')
+        status = ('仅草稿，额度未核实，未提交' if accounts is None else '已分配，未提交' if ready else '整组额度不足')
         batches.append({'id': f'F{i:03d}', 'account': who, 'status': status, 'input': items,
-                        'clips': n, 'estimated': cost, 'ready': ready,
-                        'prompt': prompt(items, n, mode, ratio, seconds, model) if ready else None})
+                        'clips': n, 'clip_ids': clip_ids(start, n), 'estimated': cost,
+                        'ready': ready, 'draft_ready': ready, 'submission_ready': False,
+                        'budget_status': 'unchecked' if accounts is None else 'allocated' if ready else 'insufficient',
+                        'prompt': prompt(items, n, mode, ratio, seconds, model, start=start) if ready else None})
+        start += n
     return {'kind': 'flow-credit-plan-v1', 'model': model, 'mode': mode,
             'ratio': ratio, 'seconds': seconds, 'per_clip': price,
             'remaining_estimate': remaining, 'batches': batches}
@@ -160,6 +173,21 @@ def selftest():
         check((dest/'F001.txt').read_bytes() == b'changed')
         check(prepare(['A','B','C'], model='Test', price=0, accounts={'A':0},
                       mode='shots')['batches'][1]['clips'] == 1)
+        draft = prepare(['A','B','C','D','E'], model='Test', price=10, mode='shots')
+        groups = draft['batches']
+        check([b['clip_ids'] for b in groups] == [['01','02'], ['03','04'], ['05']])
+        check(all(b['ready'] and b['draft_ready'] and not b['submission_ready']
+                  and b['budget_status'] == 'unchecked' for b in groups))
+        check(groups[1]['prompt'].endswith('03 C\n04 D') and '03_、04_' in groups[1]['prompt'])
+        check(groups[-1]['estimated'] == 10 and groups[-1]['prompt'].endswith('05 E'))
+        check((save(draft, root)/'F003.txt').is_file())
+        limited = prepare(['A','B','C'], mode='shots', model='Test', price=5, accounts={'A':5})
+        first, last = limited['batches']
+        check(first['budget_status'] == 'insufficient' and not first['draft_ready'] and first['prompt'] is None)
+        check(last['budget_status'] == 'allocated' and last['draft_ready'] and not last['submission_ready'])
+        check(last['clip_ids'] == ['03'] and '03_' in last['prompt'])
+        products = prepare(['X'] * 34, model='Test', price=1, count=3)['batches']
+        check(products[1]['clip_ids'] == ['04','05','06'] and '100_、101_、102_' in products[-1]['prompt'])
         reject(lambda: prepare(['A'], model='Test', price=-1))
         reject(lambda: prepare([], model='Test', price=1))
         for bad in ['A,5\na,3','A,-1','@demo,5','']:
@@ -190,6 +218,8 @@ def main():
     ready = [x for x in plan['batches'] if x['ready']]
     print('已在本地准备 %d 组，%d 条视频，预计 %d 点。未提交，未扣分。' %
           (len(ready), sum(t['clips'] for t in ready), sum(t['estimated'] for t in ready)))
+    if plan['remaining_estimate'] is None:
+        print('未提供额度表，仅生成草稿。请在提交前核实预算、账号和授权。')
     if len(ready) != len(plan['batches']):
         print('有 %d 组额度不足，已在清单中单独标记。' % (len(plan['batches'])-len(ready)))
     print(dest.resolve())
