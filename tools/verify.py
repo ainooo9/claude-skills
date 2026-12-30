@@ -87,10 +87,13 @@ def sample(dest, flip=False):
 
 def media(folder):
     # Single-file users and ZIP users must receive the same renderer.
-    guide = (BASE.parent / "flow-product-video/SKILL.md").read_text(encoding="utf-8")
+    skill = BASE.parent / "flow-product-video"
+    if not (skill / "SKILL.md").is_file():
+        skill = BASE.parent  # Standalone ZIP: SKILL.md and tools/ are siblings.
+    guide = (skill / "SKILL.md").read_text(encoding="utf-8")
     embedded = guide.split("```python\n")[1].split("```")[0]
     need(embedded == (BASE/"render.py").read_text(encoding="utf-8"), "Guide/renderer versions differ")
-    run(PY, "-B", BASE.parent / "flow-product-video/prepare_upload.py", "--self-test")
+    run(PY, "-B", skill / "prepare_upload.py", "--self-test")
     for name in ("flow_import", "beat_check"):
         script(name, "--selftest")
     first, second = folder/"first.mp4", folder/"second.mp4"
