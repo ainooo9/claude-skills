@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>第一次做独立站 · 客户上手指南</title>
+<style>
+:root{--paper:#f6f4eb;--ink:#183630;--line:#bfc9bc;--lime:#deef94}*{box-sizing:border-box}
+body{margin:auto;color:var(--ink);background:var(--paper);width:min(1160px,90vw);font:16px/1.72 system-ui,"PingFang SC",sans-serif}
+nav,header,section,footer{border-bottom:1px solid var(--line);padding:40px 0}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav{padding:17px 0}nav b{font-size:20px}a{color:inherit;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid currentColor;background:transparent;border-radius:38px;min-height:44px;padding:8px 19px}
+button:hover{box-shadow:inset 0 0 0 1px currentColor}button.main{background:var(--ink);color:white}button.use{background:var(--lime)}
+:focus-visible{outline:3px solid #b74304;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,5.3vw,76px);line-height:1.12;letter-spacing:-.055em;margin:15px 0 22px}h2{font-size:30px;letter-spacing:-.02em;margin-bottom:14px}
+h3{font-size:20px;margin:0 0 8px}p+p{margin-top:.9em}header,.cols{display:grid;grid-template-columns:4fr 6fr;gap:6vw;align-items:start}header>div>p{max-width:28em}
+small,.label{font-size:14px}.label{font-weight:700;letter-spacing:.06em}.form{border-radius:12px;border:1px solid var(--line);padding:24px;background:white}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600}input,select,textarea{border:1px solid #8b9b91;padding:8px 12px;background:#fff;width:100%;border-radius:6px;font-weight:400;display:block;margin-top:5px}
+textarea{min-height:110px;resize:vertical}#out{background:#f4f8df}.form>.row{justify-content:flex-start;gap:12px;margin-top:14px}
+#msg{display:block;margin-top:8px;min-height:1.6em;font-size:14px}
+dl{margin:0}dt{font-weight:bold;margin-top:15px}dd{margin:3px 0 0}dt:first-child{margin-top:0}
+mark{color:inherit;background:var(--lime);padding:0 5px}summary{font-weight:650;cursor:pointer;padding:10px 0}
+details{border-top:1px solid var(--line);padding:5px 0 12px}
+@media(max-width:860px){header,.cols{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}@media print{button,nav{display:none}.form{padding:8px}section{break-inside:avoid}body{font-size:12px}}
+fieldset{grid-column:1/-1;min-width:0;margin:0;padding:0;border:none}legend{font-weight:600;padding:0}#goal .choices{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}#goal label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px;min-height:35px;cursor:pointer}#goal input{display:inline-block;width:17px;height:17px;margin:0;accent-color:var(--ink);flex-shrink:0}.feature{grid-column:1/-1}
+@media(max-width:600px){#goal .choices{grid-template-columns:1fr}}</style></head><body>
+<nav aria-label="指南导航"><b>独立站建站大师</b><div class="row"><a href="#brief">说需求</a><a href="#data">备资料</a><a href="#test">看样站</a><a href="#live">准备上线</a></div></nav>
+<header id="brief"><div><span class="label">01　开始做站</span><h1>卖什么，<br>卖给谁？</h1>
+<p>想清这两点，告诉助手就能开始。你可以直接说一句话，或用右边的工具起草。首版缺少的事实会标注待核。</p>
+<p>例子里是虚构商品。只填可公开的信息，别写密码、验证码、支付密钥、身份证件或买家资料。</p>
+<p><small>这个文件在本地运行。不会发送内容，也不会自动建站。把整理好的话复制到建站助手后，由助手执行。</small></p></div>
+<div class="form"><div class="fields">
+<label>商品或服务<input id="item" maxlength="85" placeholder="例如 手作咖啡杯"></label>
+<label>希望吸引谁<input id="audience" maxlength="80" placeholder="例如 喜欢露营的人"></label>
+<fieldset id="goal"><legend>想让访客做什么</legend><div class="choices"><label><input type="radio" name="intent" value="选规格、加入清单和模拟核对" checked>选规格、加入清单和模拟核对</label><label><input type="radio" name="intent" value="比较后提交询价意向">比较后提交询价意向</label><label><input type="radio" name="intent" value="了解作品并预约参观">了解作品并预约参观</label><label><input type="radio" name="intent" value="了解商品后前往已有店铺">了解商品后前往已有店铺</label></div></fieldset>
+<label class="feature">最想展示什么<input id="feature" maxlength="150" placeholder="例如 釉色和杯把细节"></label>
+</div>
+<div class="row"><button type="button" id="example" class="use">填入示例</button><button type="button" id="clear">清空</button></div>
+<label style="margin-top:16px">可直接发给助手的需求<textarea id="out" rows="4" aria-describedby="msg" readonly></textarea></label>
+<div class="row"><button id="copy" type="button" class="main">复制需求</button><button type="button" id="select">选中文字</button></div><span id="msg" role="status"></span></div></header>
+<section id="data" class="cols"><div><span class="label">02　有资料再补</span><h2>有几张图也能开始</h2>
+<p>可以发几行文字、已审核的商品表或授权图片，无需先整理网站栏目。没有图片时可先用原创示意，正式发布前要核对实物与使用权。</p></div><div>
+<dl><dt>只有图片和零散笔记</dt><dd>把可用的商品图、现成表格和补充文字放在一起，直接说“帮我做个独立站”。同款不同色可以各有一张图，两个尺寸也能共用一张。图片难以辨认时，补一句文件名对应哪个款号就够了。</dd>
+<dt>有冲突或没填完</dt><dd>写清哪一笔还没核对。比如“白色那款表里写 80 元，吊牌写 90 元，先别卖”。缺项先展示，补齐前不能加入模拟购物袋。库存不清楚就留空，0 表示售罄。</dd>
+<dt>已有商品表</dt><dd>同款共享商品编号，不同款式用独立货号。写清商品名、颜色和规格、单价、币种、可售数量、图片对应关系。金额写明单位。缺价填待核，库存为零就写 0。</dd>
+<dt>虚构示例</dt><dd>编号 C01，货号 C01-S，砂釉杯，浅砂色 300 mL，人民币 86 元，库存 5，图片 cup-sand.png。另一种颜色另起一行。</dd>
+<dt>一句话续改</dt><dd>“保留上一版，把浅砂色改成售罄，增加一个新颜色，再把购物袋、库存提示和键盘操作都测一遍。”附上要改的版本和已确认资料即可。</dd>
+<dt>想自己选效果</dt><dd>用 motion_tools.py 生成故事或导览样站。把商品资料与期望的交互体验一起交给助手。预览样品只帮助选布局和动作，实际商品由项目提供。</dd></dl></div></section>
+<section id="test" class="cols"><div><span class="label">03　验收预览</span><h2>先走一遍顾客的路径</h2><p>先完整解压站点包，在站点目录双击 index.html。请保留同级的图片、样式和脚本。若版本要求本地服务，按该版交付说明打开。</p></div><div>
+<dl><dt>从首页到核对</dt><dd>依次试导航、比较、切换规格、加入两种款式、改数量、删除、核对和返回。核对名称、价格和库存提示。用 Tab 键移动焦点，回车或空格操作，Esc 关闭弹窗。还可以开启系统减动再试一次。</dd>
+<dt>看到“模拟核对”意味着什么</dt><dd>浏览器只在本机汇总选择，清单可能随设备、浏览器或存储权限改变。<mark>没有生成商家订单、锁定库存或收款。</mark>询价、预约和外店跳转也要根据具体交付记录判断是否已接通。</dd>
+<dt>如何反馈</dt><dd>说明打开的版本、点击了哪里、期待的结果、实际发生的情况。可以附上已遮掉个人信息的画面。助手应保留上一版，修复后重跑同一步骤。</dd></dl></div></section>
+<section id="live" class="cols"><div><span class="label">04　正式经营前</span><h2>只确认与你有关的部分</h2>
+<p>看本地样站不需要注册账号或付费。后续想上线时，助手先集中列出缺项、费用、受影响范围和回退办法。有费用、账户授权、改域名或启用收款时，由你分阶段确认。</p></div>
+<div><details open><summary>商品与经营方式</summary><p>核准要公开的名称、图片权利、规格、价格币种、库存、地区、配送、运费、退换规则、售后与隐私说明。选择展示、询价、已有店铺或站内交易。走外店要核对每个规格的真实去向，付款留在对应平台。</p></details>
+<details><summary>域名与发布</summary><p>有域名时确认实际管理人和要使用的地址，保留原解析与邮件记录。需要新域名时先核实可用性、归属、首年及续费报价。由本人在注册商确认协议、核验和付款。购买域名、绑定地址与网站上线是三个独立步骤。</p><p>确认托管账户、要发布的版本、预发布验收、变更范围和回退点。正式授权后才可发布或改解析。要从外部验证网址、证书、跳转和主要功能，才能确认上线。</p></details>
+<details><summary>真实订单与支付</summary><p>需要商户主体、收款渠道、币种、费率、结算账户和相应开通权限。本人在服务商完成开户、身份核验与敏感配置，不把密钥发给助手。</p><p>站内交易还要有受信的服务端目录和订单系统，核价验库存，校验支付通知并防止重复入账。先在测试环境检查成功、取消、失败、超时、退款与对账。测试通过后另行批准生产启用，须核对正式订单与商户记录。浏览器的成功提示不能证明已到账。</p></details></div></section>
+<footer><span>本地指南 · 无外部请求</span><a href="#brief">回到需求工具 ↑</a></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),fields=['item','audience','goal','feature'],result=by('out'),msg=by('msg');
+function write(){
+ const [item,who,goal,focus]=fields.map(key=>key==='goal'?document.querySelector('input[name="intent"]:checked').value:by(key).value.trim());
+ result.value='请为'+(item||'我的商品')+'做一个独立站'+(who?'，主要面向'+who:'')+(focus?'，重点展示'+focus:'')+'，让访客可以'+goal+'。先给我可操作的本地预览，未提供的事实标待核，实际测试主要操作并说明结果。不要发送表单、上线或真实收款。';
+ msg.textContent='需求已整理，可复制后交给助手。';
+}
+fields.forEach(k=>by(k).addEventListener('input',write));
+by('example').onclick=()=>{by('item').value='虚构品牌「浅砂」的手作咖啡杯';by('audience').value='喜欢露营的人';by('feature').value='釉色和杯把细节';by('goal').querySelector('input').checked=true;write()};
+by('clear').onclick=()=>{fields.filter(k=>k!=='goal').forEach(k=>by(k).value='');by('goal').querySelector('input').checked=true;write();by('item').focus()};
+function select(){result.focus();result.select();msg.textContent='文字已选中，按 ⌘C 或 Ctrl+C 复制。'}
+by('select').onclick=select;
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.value);msg.textContent='已复制。请粘贴给建站助手。'}catch{select()}};
+write();
+</script></body></html>
