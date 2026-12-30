@@ -5,7 +5,7 @@ description: "为实物商品制作或修改 Google Flow、Veo 和 TikTok 竖屏
 
 # 商品短视频制作
 
-**执行版 v2 · 先区分交付物。** 用户说“做视频、生成、继续、剪好发我”时，目标是把可播放的 MP4 交回当前会话。先检查已有工程和可用工具，实际完成上传、生成、下载、剪辑和复核。分镜、项目、参考图、指令、排队和复核版都是中间产物。用户只要提示词、规划或离线测试时，按指定范围停下。
+**执行版 v2.1 · 先区分交付物。** 用户说“做视频、生成、继续、剪好发我”时，目标是把可播放的 MP4 交回当前会话。先检查已有工程和可用工具，实际完成上传、生成、下载、剪辑和复核。分镜、项目、参考图、指令、排队和复核版都是中间产物。用户只要提示词、规划或离线测试时，按指定范围停下。
 
 **接手已暂停的工程**　先读第 4 节，立即核对同一台电脑上的项目、已上传素材、任务历史和本地原片。停在“上传媒体”时，先按第 4.2 节实际操作一张。不要假定用户已上传，也不要要求用户先回复“传好了”。沿用本轮仍然有效的授权，已通过的镜头不重跑。本文不提供账号、权限或积分。
 
@@ -60,6 +60,13 @@ One continuous vertical 9:16 macro shot of the same silver laptop edge. The silv
 对不同商品，沿用“触点、方向、终点、保持状态”这四个约束。例如拍折叠支架时，手压底座，另一只手令撑臂绕真实铰轴旋转，底座不滑动，松手后支架稳定。避免把单张产品图反复推拉当成真人使用过程。
 
 ## 4　实际生成与续做
+
+### 新电脑先验证能出片
+
+- 已有原片或成片时先查看，能剪就直接剪。要付费生成并交付视频时，先确认输出盘可写、有可用剪辑方式，浏览器能看见该机图片并能保存原片。实测选图按 4.2 节。不要为了验证而创建多余付费任务。客户端没有下载接口时，检查可见的正常下载菜单及本机下载位置。
+- 用本仓库剪辑时，优先检查已有工具。若只有本文件且缺少工具，可自行取用[完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip)，解压到独立目录，检查代码后在根目录运行 `python3 tools/verify.py --only flow --workdir "已存在的工程目录"`。Windows 可用 `py -3`。此测试会模拟图像筛选、ZIP 导入、音频、叠字、剪辑和重开解码，无需 yt-dlp 或账号。只有本文时也可以用附录及合成测试素材做等效短片检查。不要为拿整套仓库耽误已有可用流程。
+- 缺 FFmpeg 时先用现有可信程序绝对路径追加 `--ffmpeg` 参数，后续将同一路径传为当前任务的 `FFMPEG` 环境变量。若没有且使用者已同意项目内下载，按[依赖说明](https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md)用 `--setup-ffmpeg` 替代 `--ffmpeg`，保留 `--workdir`，成功后复用打印的路径。无授权不安装。跳过项目或只取得草稿都不能据此提交付费任务。
+- 先确认原项目关联的正确型号和上次进度。记录模型、在途和已扣积分。可支配上限取实际余额与本次授权剩余额度的较小值，未结算任务先预留，禁止重复扣算已入账部分。备稿工具的 `ready` 只代表有草稿，不是提交授权。不同批次使用同一计划内的连续编号，重试在原号下增加版本，下载后核对实际内容。
 
 ### 4.1　核实现场
 
@@ -133,11 +140,11 @@ python3 prepare_upload.py --source "upload_to_flow" --sku DEMO --shots 9 --out "
 }
 ```
 
-**本地执行**　下方附录内含完整的离线剪辑程序，无需原工程。具备本地读写与执行权限且确实要出片时，先核对程序，再将唯一的 Python 代码块原样另存为新工程中的 `render.py`，与 `plan.json` 放在同一目录。不要覆盖同名工程。使用 Python 3.9+、带 libass、libx264、AAC 的近期 FFmpeg。在工程目录执行 `python3 render.py .`，Windows 可用 `py -3 render.py .`。找不到 FFmpeg 时追加 `--ffmpeg "可执行文件完整路径"`。脚本不访问 Flow 或网络。只把经过授权的本地素材交给它。
+**本地执行**　下方附录内含完整的离线剪辑程序，无需原工程。具备本地读写与执行权限且确实要出片时，先核对程序，再将唯一的 Python 代码块原样另存为新工程中的 `render.py`，与 `plan.json` 放在同一目录。不要覆盖同名工程。使用 Python 3.9+、带 libass、libx264、AAC 的近期 FFmpeg。制作 15 秒有声版时在工程目录执行 `python3 render.py . --expect-frames 450 --require-audio`，Windows 将 `python3` 换为 `py -3`。已拿到仓库时可直接用 `python3 tools/render.py "工程目录" --expect-frames 450 --require-audio`。其他时长按实际帧数调整，明确制作静音版时去掉 `--require-audio`。找不到 FFmpeg 时追加 `--ffmpeg "可执行文件完整路径"`。脚本不访问 Flow 或网络。只把经过授权的本地素材交给它。
 
 脚本先校验时长，再将各段转成 30 fps、中心裁切至 1080 × 1920，按顺序合并并烧录字幕。重要动作偏边时提前重新取景。音效、遮罩修补、变速和屏幕合成需在剪辑前完成。新建的 `render-时间戳/` 含 `review.mp4`、`captions.ass`、`overview.jpg`、`verify.log`、`report.json`。素材较短时选用足够长的另一条或调整剪点。黑帧或冻结告警会保留结果并停止，请复核后再决定能否使用。没有可执行环境时保留时间线和剪辑指令，按实际可用工具处理。
 
-**验收后再交付。** 重新打开导出文件，核对帧数、尺寸、时长、字幕、音频和文件哈希。缩略图只用于全局回顾。另打开完整画面和关键动作逐帧检查。必要时用下例导出 3 倍慢放，把 105 和 165 替换成实际起始帧与末帧加一。输出到新文件，保留原片。
+**验收后再交付。** 先确认脚本退出成功，读取最新一轮报告。有声版要求 `audio_status` 为 `non_silent`，`silent` 是全静音，`missing` 是未配音轨。非零信号也要试听，不能据此认定音乐和节奏合格。 重新打开导出文件，核对帧数、尺寸、时长、字幕、音频和文件哈希。缩略图只用于全局回顾。另打开完整画面和关键动作逐帧检查。必要时用下例导出 3 倍慢放，把 105 和 165 替换成实际起始帧与末帧加一。输出到新文件，保留原片。
 
 ```bash
 ffmpeg -n -i review.mp4 -an -vf "trim=start_frame=105:end_frame=165,setpts=3*(PTS-STARTPTS),fps=30" -c:v libx264 -pix_fmt yuv420p slow.mp4
@@ -149,7 +156,7 @@ ffmpeg -n -i review.mp4 -an -vf "trim=start_frame=105:end_frame=165,setpts=3*(PT
 
 ```python
 """Offline 9:16 editor. Python 3.9+, FFmpeg with libass, libx264 and AAC."""
-import argparse, datetime, hashlib, json, math, re, shutil, subprocess, sys, unicodedata
+import argparse, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
 def require(ok, why):
@@ -187,6 +194,15 @@ def main():
     job = json.loads(Path(root/'plan.json').resolve().read_text(encoding='utf-8-sig'))
     shots = job['shots']
     require(isinstance(shots,list) and shots, 'Empty shots')
+    if opt.expect_frames is not None:
+        require(opt.expect_frames > 0, '--expect-frames must be a positive integer')
+        require(all(isinstance(s,dict) and type(s.get('frames')) is int and s['frames'] > 0
+                    for s in shots), 'Every shot needs a positive integer frame count')
+        planned = sum(s['frames'] for s in shots)
+        require(planned == opt.expect_frames,
+                f'Expected {opt.expect_frames} frames at 30 fps, plan.json specifies {planned}')
+    if opt.require_audio:
+        require(job.get('audio'), '--require-audio needs a non-silent mix file in plan.json (audio)')
     font = clean(job.get('font') or 'Arial').replace(',', ' ')
     ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 2',
            'ScaledBorderAndShadow: yes', '[V4+ Styles]',
@@ -232,7 +248,15 @@ def main():
         check += ['-af','ebur128=peak=true']
     data,log = run(check+['-fps_mode','passthrough']+progress)
     (out/'verify.log').write_text(log,encoding='utf8')
-    require(count(data)==total, 'Output frame count mismatch')
+    actual = count(data)
+    require(actual==total, f'Output frame count mismatch: expected {total}, decoded {actual}')
+    audio_status = 'missing'
+    if job.get('audio') is not None:
+        # Verify the actual encoded track. A signal check cannot rate volume or musical timing.
+        pcm,_ = run(['-i','review.mp4','-map','0:a:0','-ar','48000','-ac','2',
+                     '-af',f'atrim=end_sample={total*1600}','-f','s16le','pipe:1'])
+        require(len(pcm)==total*6400, 'Decoded audio does not cover the full timeline')
+        audio_status = 'silent' if pcm.count(b'\0') == len(pcm) else 'non_silent'
     step = max(1,math.ceil(total/30))
     cols = min(6,math.ceil(total/step))
     run(['-i','review.mp4','-vf',f"select='not(mod(n,{step}))',scale=180:320,tile={cols}x{math.ceil(total/step/cols)}:padding=2",'-frames:v','1','-q:v','2','overview.jpg'])
@@ -241,21 +265,27 @@ def main():
     with (out/'review.mp4').open('rb') as stream:
         for chunk in iter(lambda:stream.read(1048576),b''):
             digest.update(chunk)
-    report = dict(frames=total,seconds=total/30,sha256=digest.hexdigest(),alerts=alerts,visual_review='required')
+    report = dict(frames=actual,seconds=actual/30,sha256=digest.hexdigest(),alerts=alerts,
+                  audio_status=audio_status,visual_review='required')
     (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print(out, total, 'frames. Visual review required.')
+    require(not opt.require_audio or audio_status == 'non_silent',
+            f'--require-audio failed: decoded audio is {audio_status}. Check the mix in plan.json.')
     require(not alerts,'Black/freeze alerts in report.json. Inspect before delivery.')
 
 if __name__=='__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('project',type=Path)
-    cli.add_argument('--ffmpeg',default='ffmpeg')
+    cli.add_argument('--ffmpeg',default=os.environ.get('FFMPEG') or 'ffmpeg',
+                     help='FFmpeg executable (default: FFMPEG environment variable, then PATH)')
+    cli.add_argument('--expect-frames',type=int,help='Require this exact frame count (450 for 15 s)')
+    cli.add_argument('--require-audio',action='store_true',help='Reject missing or silent output audio')
     opt = cli.parse_args()
     try:
         root = opt.project.resolve()
         require(root in (root/'plan.json').resolve().parents and (root/'plan.json').is_file(), 'Missing or invalid plan.json')
         out = root/datetime.datetime.now().strftime('render-%Y%m%d-%H%M%S-%f')
-        require(shutil.which(opt.ffmpeg),'FFmpeg not found. Set --ffmpeg.')
+        require(shutil.which(opt.ffmpeg),'FFmpeg not found. Set --ffmpeg or FFMPEG to its executable.')
         ff = str(Path(shutil.which(opt.ffmpeg)).resolve())
         out.mkdir()
         main()
