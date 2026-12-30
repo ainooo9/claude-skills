@@ -40,6 +40,9 @@ python3 tools/verify.py --strict
 
 ## 商品视频
 
+有目标项目时可把[续做提示词](../flow-product-video/README.md#已有工程从中断处继续)发给当前电脑上的 AI。浏览器上传和项目内操作由已获授权的 AI 执行，以下命令只在本地处理。
+
+- [prepare_upload.py](../flow-product-video/prepare_upload.py) 用 FFmpeg 检查首尾帧文件能否解码。支持 `S01_start.png`、`S05_end.jpg` 等 PNG、JPG、JPEG、WebP，单文件最多 32 MiB。将候选图片复制到新目录的 `frames/`。重复槽位、链接、异款疑点、参考图、损坏或不符合命名规则的文件不自动纳入。私有的 `report.json` 记录本机绝对路径、候选、空槽和排除原因。型号仅按部分命名线索筛查，图中商品及上传范围仍需逐张确认。
 - [flow_prepare.py](./flow_prepare.py) 根据分镜和明确给定的积分单价分组。每行一个镜头，或用默认 products 模式每行一个商品。输出可审阅的文本、`tasks.csv`、`flow-plan.json`。可选额度文件每行填 `别名,可用整数积分`，无表头，仅填独立预算，不得重复计算共享额度。不要填密码或邮箱。预算不足的整组不生成指令文件。
 - [flow_import.py](./flow_import.py) 从本地 ZIP 读取 MP4、按解码画面及标称帧率去重、静音，规格相符时拼接并核对帧顺序。规格不一致时只留单段。查看 `manifest.json` 核对顺序、重复及缺段。处理时保留原 ZIP。使用短片，单段最多 1 GiB，每批最多 1,000 项及 8 GiB 解压大小。
 - [beat_check.py](./beat_check.py) 检测首条音轨的瞬态峰值，最多 600 秒。按秒填写待检查的剪点，推荐帧号从 0 开始，正偏差表示建议后移。语音和噪声也会产生峰值，需要试听。
@@ -47,13 +50,15 @@ python3 tools/verify.py --strict
 - [download_video.py](../video-downloader/scripts/download_video.py) 仍放在原目录。仅处理有权保存的公开内容。用 [下载说明](../video-downloader/SKILL.md) 中的查格式命令开始。
 
 ```bash
+python3 flow-product-video/prepare_upload.py --self-test
+python3 flow-product-video/prepare_upload.py --source upload_to_flow --sku DEMO --shots 9 --out review-01
 python3 tools/flow_prepare.py shots.txt --mode shots --count 2 --model "Demo" --price 10 --accounts quotas.csv --out jobs
 python3 tools/flow_import.py clips.zip --out clips
 python3 tools/beat_check.py mix.wav --cuts 1.5 3.5 5 7.5 --fps 30 --out beats.json
 python3 tools/render.py project
 ```
 
-Demo 和 10 仅作算例，运行前将模型、时长和每段价格换成实际页面所示值。整理指令后在使用者自己的 Flow 账号中复核并提交，脚本本身不登录、不上传、不代扣。导入、节拍、剪辑和视频优化需要 PATH 中的 FFmpeg。测试使用支持 libx264、libass、AAC、lavfi、framehash 的构建。下载另需 yt-dlp。
+DEMO、9、Demo 和 10 仅作算例，运行前将模型、时长和每段价格换成实际页面所示值。整理指令后在使用者自己的 Flow 账号中复核并提交，脚本本身不登录、不上传、不代扣。导入、节拍、剪辑和视频优化需要 PATH 中的 FFmpeg。测试使用支持 libx264、libass、AAC、lavfi、framehash 的构建。下载另需 yt-dlp。
 
 在 `project` 目录内放 `01.mp4`、`02.mp4` 和以下 `plan.json` 即可做两秒测试。切勿使用预算清单替代剪辑计划。做 15 秒视频时添加足够的素材，合计 450 帧。使用自行准备的授权混音文件时将 audio 设为同目录的文件名。
 
@@ -117,6 +122,8 @@ python3 tools/notes.py search "VAULT_PATH" --owner demo 示例杯
 ```
 
 ## 本次验证记录
+
+- 增补的上传准备测试覆盖命名冲突、文件格式、损坏和已有输出目录。另在 Mac 的内置浏览器用本地拼图页实测，文件选择器先选一张合成图，再追加两张，页面共识别三张。该项只验证本地浏览器选图，未测试其他电脑的权限、在线提交或扣分。
 
 - macOS，Python 3.9.6、3.12.16、3.13.18，FFmpeg 9.0.1 和 yt-dlp 2026.12.12。三个版本严格模式的 11 组基础自检通过。3.9.6 加上本机 Orca 状态检查共 12 组通过。未在 Windows 实机验证。
 - 另外用合成画面和静音音轨导出并重新解码 15 秒、450 帧成片。用测试脉冲检查偏移，用三段短片检查重复导入。下载只验证本机提供的测试媒体。未进行付费生成或真实交易。
