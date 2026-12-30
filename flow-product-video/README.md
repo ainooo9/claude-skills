@@ -5,20 +5,26 @@
 ## 已有工程从中断处继续
 
 ```text
-请重新读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
-按执行版 v2 的第 4 节接手上次暂停的 Flow 工程。先核对原项目、媒体库、任务记录和本机文件，沿用本对话已授权的账号、素材和预算。从缺项继续，不新建项目、不重复扣分。请你操作文件选择器，先上传一张核准的图并确认正确槽位，再完成余下镜头、下载、剪辑、配乐和逐帧复查。完成后把 15 秒竖屏 MP4 直接发回本对话。只有确实需要我操作时才说明失败步骤、报错和最小操作，不要让我预先全选上传或回复“传好了”。
+重新读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
+在这台电脑接手上次暂停的 Flow 项目。保留已完成镜头，沿用当前已授权的账号、素材和积分预算。按第 4 节检查环境、项目和历史任务，亲自操作选择器上传缺图、核对槽位、生成、下载和剪辑，复核后把 15 秒竖屏 MP4 发在这里。不重复提交，不充值、不发布。确实遇到权限限制时说明具体错误和最小操作。
 ```
 
 ## 从商品资料开始出片
 
 ```text
-请重新读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
-按“执行版 v2”直接制作并在本对话交付一条 15 秒、9:16 的英文 TikTok 商品视频。使用我提供的同款商品素材和我自己的 Google Flow，沿用本次已授权的现有积分预算，预算不明确时一次问清。请你完成分镜、准备首尾帧、实际上传和生成、下载原片、筛选、配乐卡点、剪辑及复查。按第 4.2 节先实测一张图和槽位预览，成功就继续。检查实物外观、手部动作和跨镜连续性。重开验证后把可播放的 MP4 发在这里。不要充值、发布、换账号或重复提交。若确实受阻，指出实际报错和最小必要操作。
+读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
+用我给的商品资料和我自己的 Google Flow 做一条 15 秒英文 TikTok 竖屏商品视频，把检查过的 MP4 发在本对话。先读现有工程、核实商品和预算，自己检查本机工具，按第 4 节试传一张并确认首尾帧位置。完成分镜、生成、下载、筛选、配乐卡点、剪辑和逐帧复核。复用本次授权和合格素材，不重复提交，不充值、不发布、不换账号。遇到缺件先用现有授权方式解决，确需我处理时一次说明。
 ```
 
 [直接读取 SKILL.md](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md) · [在 GitHub 查看](./SKILL.md)
 
 若 AI 无法联网，下载上面的 SKILL.md 作为附件，并把第一句改成“请读取我上传的 SKILL.md”。只在本次对话里使用无需安装。支持本地技能的客户端可以将整个 `flow-product-video` 目录放进自己的技能目录。
+
+## 新电脑第一次出片
+
+让 AI 先用本地测试素材验证剪辑和导出，确认浏览器能操作已有项目，避免等花完积分才发现无法出片。已具备剪辑能力时直接使用，无须配置全套工具。如果需要本仓库的程序，AI 可下载[完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip)，检查后在根目录执行 `python3 tools/verify.py --only flow`。缺少 FFmpeg 时先找可信的现有程序，需要补装时见[本地配置](../tools/README.md#缺少依赖时)。不要求安装 yt-dlp、Orca 或其他无关软件。测试不操作 Flow。
+
+接收者如同意，可追加“缺少 FFmpeg 时，允许你按说明只在本次工程下下载并校验固定版本，不改系统设置”。分享者无法代替接收者授权。使用现有积分时另说明本次预算。
 
 ## 如果卡在上传
 
