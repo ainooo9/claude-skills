@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'">
+<title>京东文案自检 · CYJON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23121b18'/%3E%3Cpath fill='%23bcf952' d='M3 27 14 9h7L10 27Zm12 0L26 9h7L22 27Z'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#18231f;--muted:#50625a;--line:#d9e2dc;--lemon:#c7fb6b;--jade:#216244}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(920px,92%);margin:auto;padding:0 0 4rem}
+nav,section,footer,.flex,.actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}nav,section,footer,.flex{justify-content:space-between}
+nav{padding:1.25rem 0;border-bottom:1px solid var(--line);font-size:.875rem;color:var(--muted)}nav b{font:800 1.18rem system-ui;letter-spacing:.04em;color:var(--ink)}nav b::before{content:"";display:inline-block;width:1.6rem;height:.84rem;transform:skew(-30deg);background:linear-gradient(90deg,#76aa2f 40%,transparent 40% 60%,#18231f 60%);margin:0 .66rem 0 .3rem}
+header{padding:2.2rem 0 1.8rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.95rem,5vw,3.15rem);letter-spacing:-.04em;line-height:1.3}h2{font-size:1.15rem}header p{margin-top:.6rem;color:var(--muted)}
+article,.well,details{border-radius:1rem;border:1px solid var(--line);background:#fff;padding:clamp(1rem,3vw,1.5rem);margin-bottom:1rem}
+section{margin:2rem 0 1rem}
+input,textarea,button,select{font:inherit;color:inherit}
+textarea,input[type=search],select{padding:.72rem .9rem;background:#fbfcfa;border:1px solid #c8d3cc;border-radius:.65rem;max-width:100%}
+textarea{display:block;width:100%;min-height:11rem;resize:vertical;margin:1rem 0}
+.actions{gap:.57rem}.actions.end{margin-top:1rem}button,select{padding:.64rem .95rem;border-radius:.62rem;cursor:pointer;font-weight:550;font-size:.92rem;line-height:1.45;min-height:42px}
+button{border:1px solid var(--line);background:white}button:hover,summary:hover{color:var(--jade)}button[aria-pressed=true],.primary{background:var(--ink);color:var(--lemon);border-color:var(--ink)}.primary:hover,button[aria-pressed=true]:hover{background:#274838;color:white}
+button:disabled{opacity:.46;cursor:default}small,.small,footer{font-size:.89rem;color:var(--muted)}strong{font-weight:630}
+:focus-visible{outline:3px solid #52871f;outline-offset:3px}
+label,summary{cursor:pointer}summary{font-weight:600}summary::marker{color:var(--jade)}
+.badge{padding:.24rem .6rem;border-radius:.5rem;background:#edf6df;color:#345d25;font-size:.88rem}details>div{margin-top:.8rem}
+details p{margin-top:.65rem}p,span,li,summary{overflow-wrap:anywhere}
+mark{background:#fbe2be;color:#883913;border-radius:.22rem;padding:0 1px}
+.check{display:flex;align-items:baseline;gap:.65rem;padding:.7rem 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:1rem;height:1rem;accent-color:var(--jade);flex-shrink:0}.check:last-child{border:0}
+.check:has(:checked){color:var(--jade)}
+.result{white-space:pre-wrap;word-break:break-word;padding:1rem;border-radius:.7rem;background:#f4f6f2;margin:1rem 0;max-height:25rem;overflow:auto}
+label.select{display:flex;align-items:center;gap:.45rem}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}.batch[open]{border-color:#becdc3}.batch.done{background:#f4f9ea}.batch code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.8 ui-monospace,monospace}
+#notice{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);border-radius:.8rem;background:var(--ink);color:white;padding:.6rem 1rem;max-width:94%;width:max-content;text-align:center;z-index:2;box-shadow:0 5px 25px #0001}
+#notice:empty,[hidden]{display:none!important}.meta{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media(max-width:540px){header{padding:1.5rem 0}nav{font-size:.8rem}.actions{gap:.48rem}button,select{padding:.58rem .73rem}textarea{min-height:9rem}input[type=search]{width:100%}}
+</style></head>
+<body><main><nav><b>CYJON</b><span>文案审核 · 商品与客服</span></nav>
+<header><h1>京东文案自检</h1><p>粘贴商品文案或客服回复，找出需要人工核对的词句，查看改写建议。</p></header>
+<article><div class="flex"><h2><label for="draft">待检查文案</label></h2><span class="small" id="chars">0 字</span></div>
+<textarea id="draft" maxlength="30000" spellcheck="false" autocomplete="off" placeholder="在这里粘贴商品标题、详情页文案或客服话术。"></textarea>
+<div class="actions"><button id="scan" class="primary">立即检查</button><button id="sample">填入示例</button><button id="clear">清空</button></div>
+<p class="meta">使用存档的 9 类关键词做初筛。出现匹配时请结合语境判断，发布前以平台最新规则为准。</p></article>
+<div id="result" aria-live="polite"></div>
+<section><h2>关键词与改写建议</h2><input type="search" id="query" placeholder="搜索关键词或规则名称" aria-label="搜索关键词或规则名称" autocomplete="off"></section>
+<div class="actions" id="tabs"><button data-filter="all" aria-pressed="true">全部 9 类</button><button data-filter="cs" aria-pressed="false">客服 4 类</button><button data-filter="ad" aria-pressed="false">商品 5 类</button></div><div id="library" style="margin-top:1rem"></div>
+<footer>CYJON · 浏览器内处理<span>不上传或保存文案</span></footer>
+<div id="notice" role="status"></div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function make(tag,text='',cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+function action(label,fn,cls=''){const b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
+let timer;function notify(msg){byId('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>byId('notice').textContent='',2800)}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);notify('已复制到剪贴板');return}
+ catch{const temp=make('textarea');temp.value=value;temp.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}finally{temp.remove()}if(ok)notify('已复制到剪贴板');else window.prompt('请手动复制下方内容',value)}
+}
+function loadFlags(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(v)?v:[])}catch{return new Set()}}
+function saveFlags(key,flags){try{if(flags.size)localStorage.setItem(key,JSON.stringify([...flags]));else localStorage.removeItem(key)}catch{notify('当前浏览器限制了保存，进度仅在本页保留。')}}
+const RULES=[{"id":"JD-CS-01","category":"引导站外联系与私下交易","doc":"《京东开放平台发布或推送第三方信息细则》","keywords":["加微信","微信号","加我V","加V","vx","WX","加QQ","QQ号","加我手机","手机号","打我电话","发收款码","微信收款","支付宝转账","微信转账","私下退款","线下交易","银行卡号","二维码","淘宝店","拼多多","咸鱼","闲鱼","站外链接","去外面买"],"edit":"把联系和售后安排留在平台订单及客服入口。"},{"id":"JD-CS-02","category":"好评返现与诱导好评","doc":"《京东开放平台诱导好评细则》","keywords":["好评返现","全五星返现","五星好评返","好评免单","好评返红包","好评送红包","好评返优惠券","晒图返现","晒单返现","评价返现","给好评退","好评返","五星返"],"edit":"去掉好评、返现与赠品之间的条件关系，邀请买家分享真实体验。"},{"id":"JD-CS-03","category":"辱骂、嘲讽、骚扰他人","doc":"《京东开放平台骚扰他人细则》《京东开放平台咚咚使用管理规则》","keywords":["傻逼","脑残","神经病","滚","穷鬼","白嫖","乞丐","有病","智障","蠢货","买不起别买","眼瞎","文盲","滚蛋","去死","讹人"],"edit":"客观复述订单情况与解决办法，有争议时转交人工同事。"},{"id":"JD-CS-04","category":"消极服务与敷衍推诿","doc":"《京东开放平台消极服务管理规则》《京东开放平台咚咚使用管理规则》","keywords":["改天再问","明天再问","择期咨询","自己看详情","爱买不买","不管","没空","别问了","拉黑"],"edit":"说明你在核对什么、何时反馈，以及买家还需要提供什么信息。"},{"id":"JD-AD-01","category":"「1 / 第一 / 唯一」绝对化用语与自制榜单","doc":"《关于商品宣传绝对化用语及榜单类违规信息专项治理公告》《京东开放平台发布违规宣传信息细则》","keywords":["TOP1","TOP.1","NO.1","No.1","第一","唯一","销量第一","排名第一","全国第一","中国第一","全球第一","全网第一","历史唯一","独一无二","全网首发","全国首家","首家","独家","冠军","销冠","第①","销瞐第一","TOP/1","销量第①"],"edit":"用能够核验的规格、场景或已注明来源的数据替换笼统排名。"},{"id":"JD-AD-02","category":"「最 / 顶 / 极 / 绝对」极限词与夸大承诺","doc":"《京东开放平台发布违规宣传信息细则》《京东开放平台商家违规管理总则》","keywords":["国家级","世界级","最高级","最佳","最好","最优","最大","最高","最低","最便宜","最先进","最新科技","最流行","顶级","顶尖","极品","极致","终极","巅峰","顶配","绝无仅有","史无前例","万能","绝对","永久","永远","100%有效","全网最低价","绝对不坏","永不损坏","秒杀一切","吊打同行","完爆"],"edit":"写出实测参数、适用条件及保修范围，避免无依据的承诺。"},{"id":"JD-AD-03","category":"虚假荣誉、国家背书与虚假营销诱导","doc":"《京东开放平台发布违规宣传信息细则》《京东开放平台商家违规管理总则》","keywords":["国家级产品","特供","专供","国宴专用","免检产品","国家免检","领导人推荐","京东推荐","官方认证","全民免单","点击有惊喜","再不抢就没了","最后一波","买到就是赚到"],"edit":"核对荣誉、检测报告和促销时间，删掉无法证实的表述。"},{"id":"JD-AD-04","category":"关键词堆砌、傍名牌与属性互斥","doc":"《京东开放平台不当发布商品或信息细则》《京东开放平台不当使用关键词细则》","keywords":["原装正品","官方同款","旗舰同款","大牌同款","高仿","精仿","平替","非原装","不是原装"],"edit":"按品牌、品名、核心规格和型号组织标题。明确配件的兼容关系。"},{"id":"JD-BAN-01","category":"医疗功效擦边与国家明令禁发红线","doc":"《京东开放平台发布违禁商品及信息管理规范》","keywords":["治愈","治疗","根治","疗效","药妆","医学护肤","治疗近视","预防眼疾","治疗耳鸣","排毒","抗炎","国旗","国徽","军旗","特警专用","军用级","电子烟","管制刀具"],"edit":"核实商品资质和经营类目，去掉无依据的功效描述。"}];
+
+const draft=byId('draft'),result=byId('result'),query=byId('query');
+let filter='all';
+function syncInput(){byId('chars').textContent=draft.value.length+' 字';result.replaceChildren()}
+function renderRules(){
+ const search=query.value.trim().toLowerCase(),area=byId('library');area.replaceChildren();
+ for(const rule of RULES){
+   const cs=rule.id.startsWith('JD-CS');
+   if((filter==='ad'&&cs)||(filter==='cs'&&!cs))continue;
+   if(![rule.category,rule.doc,rule.edit,...rule.keywords].join(' ').toLowerCase().includes(search))continue;
+   const panel=make('details'),desc=make('div');
+   desc.append(make('div',rule.keywords.join('　'),'result'),make('p',rule.edit),make('p',rule.doc,'meta'));
+   const actions=make('div','','actions end');actions.append(action('复制规则名称',()=>copyText(rule.doc)));
+   desc.append(actions);panel.append(make('summary',rule.category),desc);panel.open=!!search;area.append(panel)
+ }
+ if(!area.childElementCount)area.append(make('p','当前分类无匹配项，试试清空搜索词。','well'))
+}
+function matches(text){
+ const lower=text.toLowerCase();
+ return RULES.map(rule=>({rule,words:rule.keywords.filter(k=>lower.includes(k.toLowerCase()))})).filter(v=>v.words.length)
+}
+function run(){
+ const text=draft.value.trim();result.replaceChildren();
+ if(!text){notify('请先输入文案。');draft.focus();return}
+ const hits=matches(text),panel=make('article'),preview=make('div','','result');
+ panel.append(make('h2',hits.length?'命中 '+hits.length+' 类，请复核高亮内容':'本次未匹配到词库中的关键词，请继续人工复核。'));
+ if(hits.length){
+  const patterns=[...new Set(hits.flatMap(h=>h.words))].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\]/g,'\\$&'));
+  let cursor=0;
+  for(const match of text.matchAll(new RegExp(patterns.join('|'),'gi'))){preview.append(text.slice(cursor,match.index),make('mark',match[0]));cursor=match.index+match[0].length}
+  preview.append(text.slice(cursor));panel.append(preview);
+  for(const hit of hits){const line=make('p','','meta');line.append(make('strong',hit.rule.category),'　'+hit.words.join('、'));panel.append(line,make('p',hit.rule.edit))}
+ }
+ result.append(panel)
+}
+for(const btn of byId('tabs').querySelectorAll('button'))btn.onclick=()=>{
+ filter=btn.dataset.filter;for(const b of byId('tabs').children)b.setAttribute('aria-pressed',String(b===btn));renderRules()
+};
+query.oninput=renderRules;draft.oninput=syncInput;
+byId('scan').onclick=run;
+byId('sample').onclick=()=>{if(draft.value.trim()&&!confirm('用示例替换当前文案？'))return;draft.value='这款线是全网销量第一的顶级产品，五星好评返现。';syncInput();run()};
+byId('clear').onclick=()=>{draft.value='';syncInput();draft.focus()};
+renderRules();
+</script></body></html>
