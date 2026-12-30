@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -232,6 +233,15 @@ def check_guides():
         need(text.startswith("---\nname: " + slug + "\ndescription: ") and
              "\n---\n" in text and text.count("```") % 2 == 0, "Invalid guide " + slug)
         need("/" + slug + "/SKILL.md" in index, "Missing entry " + slug)
+        raw = "https://raw.githubusercontent.com/ainooo9/claude-skills/master/"
+        archive = "https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip"
+        links = re.findall(r"\]\((https://[^)\s]+)\)", text)
+        targets = [url[len(raw):].split("#")[0] for url in links if url.startswith(raw)]
+        need(targets or archive in links, "Missing standalone tools link in " + slug)
+        for target in targets:
+            parts = target.split("/")
+            need(all(part not in ("", ".", "..") for part in parts)
+                 and (root / target).is_file(), f"Missing companion file in {slug}: {target}")
 
 
 def main():
