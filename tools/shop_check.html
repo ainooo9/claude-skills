@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>CYJON · 商城验收清单</title>
+<style>
+:root{color-scheme:light;--ink:#16221f;--dim:#4c625a;--line:#d9e3dc;--lime:#cbf869;--green:#16634d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:.55rem;padding:.46rem .9rem}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #377fbd;outline-offset:3px}
+.wrap{max-width:66rem;padding:0 1.5rem;margin:auto}header{background:#142622;color:#fff;padding:1.4rem 0 2.2rem}.top,.tabs,.row,.cap{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.brand{font-size:1.25rem;letter-spacing:-.03em}.brand span{display:inline-block;padding:.06rem .6rem;margin-right:.55rem;border-radius:.55rem;font-weight:900;background:var(--lime);color:var(--ink)}.top button{background:transparent;color:#dfeee6;border-color:#5a756b;font-size:.9rem}
+h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,4.6vw,2.7rem);margin:2rem 0 .45rem;line-height:1.28;letter-spacing:-.04em}h2{font-size:1.15rem}header p{color:#d0ded8}.meter{display:grid;grid-template-columns:auto minmax(5rem,1fr) auto;align-items:center;gap:1rem;margin:1.3rem 0 .6rem}.meter b{font-size:1.25rem;color:var(--lime);font-variant-numeric:tabular-nums}.track{height:.55rem;background:#385047;overflow:hidden;border-radius:1rem}.track span{display:block;width:0;height:100%;background:var(--lime)}
+.hint,small,footer{font-size:.9rem;color:var(--dim)}header .hint{color:#b9d0c5}.tabs{justify-content:flex-start;gap:.55rem;margin:1.7rem 0 1rem}.tabs button{font-size:.92rem}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#checks,details{background:white;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}.cap{padding:1rem 1.2rem;border-bottom:1px solid var(--line)}.row{padding:1rem 1.2rem;display:grid;grid-template-columns:5rem minmax(0,1fr) 8rem;gap:1rem}.row+.row{border-top:1px solid var(--line)}.row p{color:var(--dim);margin-top:.2rem}.row select{width:100%;font-weight:500}.row[data-state="通过"] select{color:#12624b;background:#e9f7ed}.row[data-state="待修复"] select{color:#983d16;background:#fff3e6}.empty{text-align:center;color:var(--dim);padding:2.2rem .5rem}
+details{margin-top:1rem;padding:1rem 1.2rem}summary{font-weight:650;cursor:pointer}details p,details ul{margin:.8rem 0 0}details ul{padding-left:1.3rem}li+li{margin-top:.45rem}footer{padding:1.4rem 0 2.4rem}table{border-collapse:collapse;width:100%;margin-top:1rem}td,th{text-align:left;border-top:1px solid var(--line);padding:.65rem .4rem;vertical-align:top}code{font:inherit}strong{font-weight:650}
+@media(max-width:39rem){.wrap{padding:0 .95rem}.row{padding:.95rem;grid-template-columns:minmax(0,1fr) 7.5rem;gap:.55rem}.row div{grid-row:2;grid-column:1/3}.cap,details{padding:1rem}.top button,.tabs button{padding:.42rem .62rem}.tabs{gap:.35rem}.meter{gap:.7rem}.cap{align-items:start}.top button{font-size:.85rem}.brand{font-size:1.07rem}}
+@media print{header,body{background:#fff;color:#111}header p,header .hint,.meter b{color:#333}header{padding:.3rem 0}h1{margin:.25rem 0}.top button,.tabs,.track,footer{display:none}.row{break-inside:avoid;padding:.45rem}.row select{appearance:none;border:0}.meter{display:flex}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><strong class="brand"><span>C</span>CYJON</strong><button id="print">打印当前结果</button></div>
+<h1>商城验收清单</h1>
+<p>请在测试环境完成操作后，手动标记本轮结果。</p>
+<div class="meter"><strong>本轮已核对</strong><div class="track"><span id="bar"></span></div><b id="count">0 / 21</b></div>
+<p class="hint" id="totals" aria-live="polite"></p>
+</div></header>
+<main class="wrap">
+<nav class="tabs" id="filters" aria-label="筛选验收项目"></nav>
+<section id="checks"><div class="cap"><h2 id="caption">全部项目</h2><small>结果仅保留在当前页，刷新前请打印或存为 PDF</small></div><div id="items"></div></section>
+<noscript>请启用浏览器脚本以查看和勾选验收项。</noscript>
+<details><summary>退款复核标准</summary><ul>
+<li>自营测试库存未使用时，复核退款后的测试余额，原交付内容应失效。</li>
+<li>重复请求只能产生一笔退款。部分商品已使用时应拦截整单退款，保留其余库存状态。</li>
+<li>外部已交付、处理结果不确定时，停止自动退款并交人工核对。</li>
+</ul><p class="hint">这里不发起退款，不产生任何资金变动。</p></details>
+<footer>验收清单在浏览器内运行。不会连接商城、订单库、支付渠道或供应商。</footer>
+</main>
+<script>
+'use strict';
+const checks=[
+['顾客端','商城与结算','切换规格，模拟售罄、改价和优惠失效，核对提交前的库存与应付金额。'],
+['顾客端','模型中转','使用模拟调用核对余额和用量，验证授权撤销或套餐退款后服务会停止。'],
+['顾客端','订单与售后','确认用户只能看到自己的订单，退款后无法再次取得已失效的内容。'],
+['顾客端','兑换流程','测试重复提交及退款后的兑换行为，检查人工处理进度。'],
+['顾客端','实用工具','外部服务未配置时显示不可用，避免把模拟结果显示为真实交付。'],
+['顾客端','行情与比价','切换语言和分类，确认无匹配商品及行情缺失时页面可继续操作。'],
+['顾客端','账户与余额','检查换号、退出、断网后，上一位使用者的业务信息是否已清空。'],
+['管理端','数据总览','比对模拟成交、退款和汇总数据，确认没有重复计算。'],
+['管理端','套餐管理','修改套餐后，检查先前已打开的页面能否识别新条件并重新确认。'],
+['管理端','商品管理','验证多规格编辑、删除和导入对其他商品的影响。'],
+['管理端','海外资源','模拟供应商缺货、断线与变价，检查系统是否停止不合条件的下单。'],
+['管理端','云主机管理','在模拟环境核对停机、跨月续费和退款流程，确保没有重复创建实例或扣费。'],
+['管理端','库存管理','验证已交付记录的保护，清理后复核库存统计。'],
+['管理端','兑换管理','检查批量生成、筛选及人工处理的状态流转。'],
+['管理端','订单与充值','模拟连续点击、失败和人工重试，每次入账均应对应一笔独立业务。'],
+['管理端','接口隔离','确认测试环境不会向真实渠道发送结算、履约、通知或同步请求。'],
+['管理端','站点与外观','切换主题、语言和币种，确认设置保存，权限变更后旧会话及时失效。'],
+['异常复测','断网重试','模拟服务端已完成而浏览器未收到响应的情况，重试应返回同一笔结果。'],
+['异常复测','退款中断','模拟受理后重启，先查原请求，再核对本地流水，不重复发起退款。'],
+['异常复测','批量导入','同一模板导入两次，核对商品数量、小额定价和已有上架状态。'],
+['异常复测','窄屏与会话','在 320 和 390 像素的视口下检查导航、弹窗和会话过期后的操作。']
+];
+const states=['未核对','通过','待修复'];
+const statusList=checks.map(()=>states[0]);
+const filters=['全部','顾客端','管理端','异常复测','未核对','待修复'];
+let active='全部';
+const byId=id=>document.getElementById(id);
+function make(kind,text){const el=document.createElement(kind);el.textContent=text;return el}
+function render(){
+ const counted=statusList.filter(v=>v!==states[0]).length, failed=statusList.filter(v=>v===states[2]).length;
+ byId('count').textContent=counted+' / '+checks.length;
+ byId('bar').style.width=(100*counted/checks.length)+'%';
+ byId('totals').textContent='通过 '+(counted-failed)+' 项　·　待修复 '+failed+' 项　·　未核对 '+(checks.length-counted)+' 项';
+ const list=byId('items');list.replaceChildren();
+ checks.forEach(([category,title,body],idx)=>{
+   if(!['全部',category,statusList[idx]].includes(active))return;
+   const item=make('article','');item.className='row';item.dataset.state=statusList[idx];
+   const text=make('div','');text.append(make('strong',title),make('p',body));
+   const picker=make('select','');picker.setAttribute('aria-label',title+'的本轮结论');
+   states.forEach(st=>picker.append(make('option',st)));picker.value=statusList[idx];
+   picker.onchange=()=>{statusList[idx]=picker.value;render();
+     const next=byId('items').querySelector('[data-index="'+idx+'"]')||byId('items').querySelector('select')||byId('filters').querySelector('[aria-pressed="true"]');
+     next.focus({preventScroll:true});
+   };
+   picker.dataset.index=idx;item.append(make('small',category),text,picker);list.append(item);
+ });
+ byId('caption').textContent=active+' · '+list.childElementCount+' 项';
+ if(!list.childElementCount){const msg=make('p','当前没有符合筛选条件的验收项。');msg.className='empty';list.append(msg)}
+}
+filters.forEach(label=>{
+ const b=make('button',label);b.setAttribute('aria-pressed',String(label===active));
+ b.onclick=()=>{active=label;for(const node of byId('filters').children)node.setAttribute('aria-pressed',String(node===b));render()};
+ byId('filters').append(b);
+});
+byId('print').onclick=()=>window.print();render();
+</script>
+</body>
+</html>
