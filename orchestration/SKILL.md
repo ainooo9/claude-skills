@@ -7,6 +7,8 @@ description: "将一项复杂工作分解为可并行的任务，安排执行、
 
 先界定用户让你规划、分派还是完成整项工作。只要方案时，交付可执行的任务表。用户指定了具体协作工具就先确认其可用性，不能把普通对话中的角色扮演报告为真实的并行执行。
 
+任务较多、需要检查依赖时，可保存并检查 [session_tools.py](https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/session_tools.py)，在脚本所在的新工作目录用 Python 3.9+（Windows 可用 `py -3` 调用） 运行 `python3 session_tools.py init tasks.json`。用本次任务替换示例后，运行 `python3 session_tools.py check tasks.json` 可离线核对依赖，实际派发按下文进行。
+
 ## 拆分与所有权
 
 1. 用一句话写明最终用户要拿到什么，并给出可观察的通过条件。先检查现有产物、任务 ID 与版本，标记已有成果和不能动的区域。
