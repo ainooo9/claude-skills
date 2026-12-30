@@ -5,6 +5,7 @@ on:
     paths:
       - 'flow-product-video/SKILL.md'
       - 'flow-product-video/prepare_upload.py'
+      - 'flow-product-video/photo_studio.mjs'
       - 'tools/flow_prepare.py'
       - 'tools/flow_import.py'
       - 'tools/beat_check.py'
