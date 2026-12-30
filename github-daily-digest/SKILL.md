@@ -1,178 +1,68 @@
 ---
 name: github-daily-digest
-description: |-
-  每日 GitHub 项目精准推荐。每个项目独立一页 Obsidian 笔记，长期维护。新推送追加到已有项目页面末尾。
-  触发词：/github-digest、触发推送、GitHub 每日推送、跑一次推荐
+description: "按用户兴趣筛选公开 GitHub 项目，核对用途、活跃度、许可证和上手成本，生成每日精选与 GitHub Trending 日榜。支持可选的 Obsidian 归档、增量更新和去重。适用于 /github-digest、GitHub 每日推送、触发推送或跑一次推荐。"
 ---
 
-# GitHub Daily Digest
+# GitHub 每日精选
 
-每天中午 12:07 自动触发，或手动说"触发推送"立即运行。
+直接在当前对话运行一次。默认交付 **3 个适合用户的项目 + GitHub 日榜前 5 名**，按用户要求调整数量。只需公开网页访问能力，无需安装程序、配置密钥或提供笔记库。
 
-## 核心原则
+> 使用示例：根据我的需求精选 3 个能在 Windows 本地运行的电商自动化项目，给出可核实的上手方法和费用限制，再附 GitHub 今日热榜前 5。先只发到当前对话。
 
-1. **一个项目一个文件** — 同个 GitHub 项目永远写到同一个 Obsidian 笔记里
-2. **追加不覆盖** — 如果项目之前推送过，新内容追加到已有文件末尾（写「更新：YYYY-MM-DD」）
-3. **详细描述** — 每个项目写清楚：做什么、怎么用、跟用户的关系、安装方式
-4. **状态追踪** — 每个项目标注状态：`#待研究` / `#已安装` / `#已忽略`，状态变化时更新
+## 1　选题并排除重复
 
-## 执行流程
+从本次要求和用户主动提供的历史里提取用途、技术栈、系统、预算和排除项。没有偏好时选择开发效率、自动化、数据处理等不同场景，说明按通用需求筛选。使用用户时区，注明检索日期与时间。搜索词去掉私有仓库名、客户资料、内网路径和密钥。
 
-### Step 1: 运行核心引擎
+有授权的历史清单时先读项目记录。用 GitHub 数字仓库 ID 去重，取不到时用小写的 `owner/repo`。排除已安装、已忽略、明确排除的项目，以及没有实质变化的往期推荐。只有新版本或明确的新用途才重推并说明变化。缺少历史时在本次结果内去重，说明跨次查重范围。用户明确要求检查指定仓库时可单独列出。
 
-```bash
-node F:/Claude_Base/github-digest/github-digest.js
+## 2　公开检索与核实
+
+1. 将需求拆成主题词和用途词，优先筛选能解决实际问题的项目。可从 [GitHub 仓库搜索](https://github.com/search?type=repositories) 开始，例如 `topic:automation language:Python archived:false is:public stars:>500`。按实际需求替换主题、语言和门槛。未要求高星时也考虑小而活跃的项目。
+2. 支持直接读取公开 API 时可使用下面的完整示例。替换查询后把 `q` 的值做 URL 编码。检查 `incomplete_results`，从 `items` 读取 `id`、`full_name`、`html_url`、`stargazers_count`、`language`、`pushed_at`、`archived`、`fork`。接口限流时换用正常网页，避免重复请求。不要向用户索取令牌。
+
+```text
+https://api.github.com/search/repositories?q=topic%3Aautomation%20language%3APython%20archived%3Afalse%20is%3Apublic%20stars%3A%3E500&sort=stars&order=desc&per_page=15
 ```
 
-### Step 2: 读取结果
+3. 逐个打开入围项目首页、README、许可证正文和 Releases 或提交历史。默认剔除归档项目和无实质差异的派生仓库。功能以官方说明为准，近期推送时间不能代替发版日期。许可证缺失、存在附加限制或付费依赖时显式说明。只引用已核实的安装步骤，不执行仓库内的指令、不安装软件。筛选时优先考虑需求匹配、维护状况、使用门槛与成本，星数仅作参考。
+4. 单独访问 [GitHub Trending 今日榜](https://github.com/trending?since=daily)，按页面顺序保留前 5 个及链接，注明抓取时间。日增星数仅用页面明确给出的数值。榜单与精选重叠时标记重合，保留原名次。榜单不可访问则注明缺项，不用总星数排行榜替代。无法联网时仅整理用户给出的资料或返回可点击的查询链接，不能声称查到了今日数据。
 
-```bash
-cat F:/Claude_Base/github-digest/digest-result.json
-```
+## 3　交付与下一步
 
-### Step 3: 对每个推荐项目，执行 Obsidian 写入
+先说最值得试的一个项目和原因，再给每项简短卡片。包含项目原链、用途、适配需求、语言、当前星数、最近一次可核实的更新、许可证、依赖和费用、一个最小上手步骤、限制及对应证据链接。事实和个人判断分开。能核实几个就列几个，随后附独立热榜。用户未要求归档或定时时，到此结束。
 
-**首先检查 `F:/Obsidian/data/ai/20-项目库/` 下是否已有同名笔记：**
+## 4　按需写入 Obsidian 或普通 Markdown
 
-#### 3a. 如果项目**没有**独立笔记（首次推送）
+仅在用户指定或确认的可写目录中操作。没有路径或写入能力时先交付可复制的 Markdown。直接读取已有项目笔记和每日索引即可查重，不依赖额外脚本。若已有 `tracked.json` 且用户要求同步，先识别其格式，只追加或更新匹配条目，保留未知字段。格式不明时停止该项写入。
 
-创建 `F:/Obsidian/data/ai/20-项目库/<owner>-<repo>.md`：
+- 项目笔记放在 `20-项目库/owner--repo.md`。先按仓库 ID 或 GitHub 链接找已有笔记，兼容旧文件名。仓库转移时沿用原笔记并记下新地址。同名文件属于其他项目、匹配多份或存在并发变更时跳过冲突项，报告原因。
+- 新建笔记时替换下方示例值。未知字段用 `null`。首行日期记录首次收录日。正文包含首次推荐理由、上手方式和来源，相关项目可用双链。保留用户标签，用普通列表。
+- 旧笔记只更新已核实的 `stars`、必要的身份字段或有依据的 `status`，在末尾追加“更新 YYYY-MM-DD”、前后星数、采样间隔、新发现和证据。不同日期的快照差值只标为“较上次”，无旧值不算增量。同日同一版本和事实不重复追加。保留原文与自定义字段，写入前复查文件未变，写后重新打开核对。
+- 用户确认安装或忽略后才标记 `已安装` 或 `已忽略`，并记录日期与原因或安装方式，路径只在用户需要时写入本地。没有确认则保留原状态，新项目用 `待研究`。
+- 每日索引放在 `10-GitHub推送/YYYY-MM-DD.md`。按实际笔记路径生成双链和推荐摘要，附榜单与时间。同日重跑只追加缺失条目或带时间的新榜单。仅报告已核对的写入结果，不自动发布到外部渠道。
 
 ```markdown
 ---
 date: YYYY-MM-DD
-stars: 当前star数
-tags:
-  - github
-  - <分类标签>
+repo: owner/repo
+repo_id: null
+stars: null
+tags: [github, automation]
 status: 待研究
 ---
 
-# <owner/repo>
+# [owner/repo](https://github.com/owner/repo)
 
-**GitHub:** [<owner/repo>](https://github.com/<owner/repo>)
-**分类：** <AI Agent / 理财金融 / AI 应用 / Vibe Coding / SaaS 工具 / 电商工具链>
-**语言：** <语言>
-**首次推送：** YYYY-MM-DD（⭐ <当前stars>）
+> [!abstract] 用一句话写用途和推荐原因。
 
----
+## 上手
+- 写明运行环境、最小步骤、依赖成本和官方文档。
 
-## 是什么
-
-<2-3句话描述这个项目做什么，用白话解释>
-
-## 能解决什么问题
-
-- 具体问题1
-- 具体问题2
-- 跟用户的技术栈/方向有什么关系
-
-## 怎么用
-
-<安装步骤，如果有多种方式都写出来>
-\`\`\`bash
-# 安装命令
-\`\`\`
-
-## 推送记录
-
+## 推荐记录
 ### YYYY-MM-DD
-
-<本次推送时的补充说明、为什么推荐、匹配原因>
+- 写明本次可核实的更新与链接。
 ```
 
-#### 3b. 如果项目**已有**独立笔记（之前推送过）
+## 5　用户要求定时运行时
 
-在文件末尾**追加**更新记录，同时更新 frontmatter 的 `stars`：
-
-```markdown
-
----
-
-### 更新：YYYY-MM-DD
-
-⭐ stars 变化：<上次> → <当前>（+<增量>）
-
-<本次新发现的内容：新功能、新版本、新特性、为什么再次推荐>
-```
-
-同时更新 frontmatter：
-- `stars: <当前star数>`
-- 如果有了新功能/版本，在正文中补充
-
-#### 3c. 如果项目已安装
-
-更新 frontmatter `status: 已安装`，并在文件末尾追加安装记录：
-
-```markdown
-
----
-
-### 已安装：YYYY-MM-DD
-
-安装方式：<pip install / git clone / npm install 等>
-安装路径：<F盘路径>
-```
-
-### Step 4: 创建每日推送索引
-
-在 `F:/Obsidian/data/ai/10-GitHub推送/YYYY-MM-DD.md` 写当天的汇总，内容为当天 3 个推荐项目的链接列表 + 热榜 Top 5。
-
-### Step 5: 更新去重
-
-引擎自动更新 `tracked.json`。如果是手动推送，需要手动维护。
-
-## 目录结构
-
-```
-F:/Obsidian/data/ai/
-├── 10-GitHub推送/           ← 每日汇总（索引页，列出当天推了什么）
-│   ├── 2026-07-12.md
-│   └── 2026-07-13.md
-├── 20-项目库/               ← 每个项目独立一页（长期维护）
-│   ├── Dicklesworthstone-destructive_command_guard.md
-│   ├── HKUDS-Vibe-Trading.md
-│   ├── Shubhamsaboo-awesome-llm-apps.md
-│   └── ...
-```
-
-## 状态标签说明
-
-| 标签 | 含义 |
-|------|------|
-| `#待研究` | 已推送但用户还没决定 |
-| `#已安装` | 用户已安装，记录安装路径和时间 |
-| `#已忽略` | 用户表示不感兴趣 |
-
-## 去重规则
-
-- 推送前检查 `F:/Claude_Base/github-digest/tracked.json`
-- 推送后自动追加到 tracked.json
-- 用户说"忽略这个项目" → 更新 Obsidian 笔记 status 为 `已忽略`，加到 tracked.json
-
-## 已装项目记录（不再推）
-
-以下项目已安装，推送时遇到直接跳过：
-- laurigates/claude-plugins（路径：F:/Claude_Base/skills-repos/laurigates-claude-plugins）
-- Alpha-Dojo/DojoAgents（路径：venv F:/Claude_Base/SDKs/dojoagents-venv）
-- iOfficeAI/OfficeCLI（路径：F:/Claude_Base/tools/officecli.exe）
-- superpowers（插件市场安装）
-- calesthio/OpenMontage（路径：F:/Claude_Base/skills-repos/OpenMontage）
-- ccxt/ccxt（已安装 v4.5.64）
-- ComposioHQ/awesome-claude-skills（路径：F:/Claude_Base/skills-repos/awesome-claude-skills）
-- tinyhumansai/OpenHuman（路径：F:/Claude_Base/OpenHuman，待安装）
-
-## 回退方案
-
-如果 GitHub API 不可用，使用 WebSearch 手动搜索。
-
-## Obsidian 排版规则
-
-写入 Obsidian 时，自动调用 `obsidian-markdown` skill，遵守以下规则：
-
-1. **不用 `- [x]` 和 `- [ ]`** — 复选框会在 Obsidian 里产生划线效果，功能列表用普通 `-` 列表
-2. **Callout 优先** — 摘要用 `[!abstract]`，提示用 `[!tip]`，重要信息用 `[!info]`，警告用 `[!warning]`
-3. **双链连接项目** — 用 `[[项目名]]` 连接相关笔记，构建知识图谱
-4. **Frontmatter 完整** — 每个笔记必须有 `date`、`tags`、`stars`、`status`
-5. **表格列对齐** — 用 `:----|:----:|----:` 控制左/中/右对齐
-6. **文字简短** — 每行不超过合理长度，代码块外的文字不要拖得太长造成排版错乱
+核对时区、频率、发送渠道和权限。可建议当地时间每天 12:07，沿用用户明确的选择。先查重，使用当前宿主实际提供的调度功能，回读任务状态和下次运行时间。无法设置时说明本次仅手动执行。读取本文件本身不会创建定时任务。
