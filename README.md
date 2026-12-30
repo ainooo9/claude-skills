@@ -1,4 +1,8 @@
-# 实用 AI 技能库
+# 实用 AI 技能与工具库
+
+[下载完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip) · [工具说明与验证记录](./tools/README.md) · [命令行自检](./tools/verify.py)
+
+**11 项技能、7 个离线网页工具、12 个 Python 业务工具，另含 1 个自检程序。** 下载 ZIP 解压后双击 `tools/index.html` 即可使用网页。Python 用户在仓库根目录运行 `python3 tools/verify.py`，Windows 可用 `py -3 tools/verify.py`。建议用全新工作目录，个人输入和输出存放在仓库外。
 
 从一张商品图开始做短视频，搭建可交互的商品页，或者把本次工作整理给下一位 AI。每项都有可独立读取的 `SKILL.md`，可先在当前对话试用。实际出片、联网检索和本地操作取决于接收方的工具与权限。
 
@@ -6,10 +10,21 @@
 
 ```text
 请先完整读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/README.md
-我的任务是【把这里替换成你的需求】。从目录选最匹配的一项，再读取它的 SKILL.md 原文，在本次对话中按它执行。先核对能否获取完整内容和必要工具。读不到链接时请明确告诉我需要哪份文件。未经我授权不要安装软件、消耗付费额度或对外发布。
+我的任务是【把这里替换成你的需求】。按需求选择技能或工具。读相应的 SKILL.md，涉及执行或文件处理时再读
+https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md
+核对对应源代码与运行环境，用我的资料和账号执行并检查实际产物。读不到链接时请明确告诉我需要哪份文件。未经我授权不要安装软件、消耗付费额度或对外发布。
 ```
 
 知道用哪项时，直接复制表格中的「原文」链接和对应需求给 AI，省去选取步骤。不能联网时打开原文，保存后作为附件发送。读一份说明只对当前对话生效。若客户端支持永久安装，先检查文件内容，再按该客户端的要求安装所选目录，避免覆盖同名版本。
+
+## 直接选工具
+
+| 任务 | 使用入口 |
+|---|---|
+| 商品图片、文案、京东链接、建站需求与商城验收 | [离线工具首页源码](./tools/index.html) · [7 个页面与操作示例](./tools/README.md#七个免安装页面) |
+| 批量准备 Flow 指令、导入 ZIP、节拍和竖屏剪辑 | [视频工具](./tools/README.md#商品视频) |
+| 规范化商品表、检查静态站点、动效导览和本机预览 | [建站与导览工具](./tools/README.md#商品表建站与导览) |
+| 客服问答防串款、GitHub 日报、任务依赖和本地笔记 | [日常工作工具](./tools/README.md#客服选题与交接) |
 
 ## 选择技能
 
@@ -31,6 +46,7 @@
 
 ```text
 请完整读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
+需要剪辑工具时读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md
 按里面的流程，用我提供的商品资料制作一条 15 秒英文 TikTok 竖屏商品视频。先准备分镜、首尾帧说明和英文提示词。缺少必要资料时问我，提交到 Flow 前核对我的账号和授权预算。剪完后检查商品形状、真实操作、前后镜头和音乐节拍。没有出片能力时交付能实际使用的脚本与提示词，说明还缺什么。
 ```
 
