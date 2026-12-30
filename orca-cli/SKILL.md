@@ -7,6 +7,8 @@ description: "在已安装 Orca 开发工具的设备上核对仓库、工作树
 
 此文档提供通用检查顺序。实际可用功能以使用者设备上同一版本的 Orca 命令帮助为准。它不提供设备连接或共享账号。
 
+需要一份可复查的本机状态检查结果时，可取用[仓库 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip)或已有解压副本。先按下节确认本机 Orca 开发工具的绝对路径，再从含 `tools` 的仓库根目录用 Python 3.9+ 执行 `tools/verify.py`，选择 `--only orca`，为 `--orca` 传入该绝对路径以离线核对运行状态。
+
 ## 定位程序
 
 1. 在当前会话确认用户指的是 Orca 开发工具。优先使用由 Orca 提供且能核实来源的程序路径。macOS 或 Windows 上可通过 `command -v orca` 或 `Get-Command orca` 检查来源。Linux 上区分开发工具与同名读屏器，在 Orca 外先确认 `orca-ide` 的安装位置，不能运行不明的同名程序。
