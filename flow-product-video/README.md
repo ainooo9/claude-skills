@@ -1,4 +1,38 @@
-# 商品视频制作与续做
+# 一张实拍图做白底图、3D 模型和商品视频
+
+[下载独立工具包](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip) · [查看程序](./photo_studio.mjs) · [查看完整流程](./SKILL.md)
+
+## 复制给接收方的 AI
+
+把下面这段话和**接收方自己的商品照片**发在一起。请选择能看图、访问文件和运行程序的 AI。程序不附带商品素材、账号、密钥或积分。
+
+```text
+请读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md ，下载并解压文中的独立包，确认有 photo_studio.mjs。用你当前的视觉模型看我附的实拍图，按单图流程实际运行工具，生成白底 PNG、带贴图的 GLB 和 15 秒竖屏 MP4。对照原图核对结构、颜色、标志和比例，发现偏差就修改测量再渲染，检查后把三个文件直接发给我。说明哪些部位无法从照片确认。只用我的资料，不调用 Flow、不发布。
+```
+
+## 本地直接运行
+
+建议使用主体完整、轮廓清楚、无遮挡的 JPG、PNG 或 WebP。需 Node.js 18 以上和带 libx264 的 FFmpeg。无需 npm 安装。解压后进入 `flow-product-video` 目录。Antigravity 可放到项目的 `.agents/skills/flow-product-video/`，在项目里调用 `/flow-product-video` 并附图。
+
+已登录 Antigravity CLI 的接收者也能在终端运行一条命令。照片会交给其配置的视觉模型处理，程序不替用户选择账号。模型用量按接收者自己的服务计算，本地渲染不消耗 Google Flow 积分。
+
+```sh
+node photo_studio.mjs "product.jpg" --antigravity --out "product-v1"
+```
+
+使用其他 AI 时，让该 AI 执行第一行读格式并用它自己的视觉能力写出测量文件，然后执行第二行。第二行仅在本机运行。已保存的测量文件可复用，源图被替换时会拒绝继续。
+
+```sh
+node photo_studio.mjs --prompt
+node photo_studio.mjs "product.jpg" --spec "measurements.json" --out "product-v1"
+```
+
+- 输出目录须为新目录。使用 `--ffmpeg "程序绝对路径"` 可指定已有 FFmpeg。缺少时可按[本地配置](../tools/README.md#缺少依赖时)补齐。
+- 默认生成 `white.png`（1600 × 1600）、`product.glb`、`showcase.mp4`（1080 × 1920，30 fps，450 帧）、`review.jpg`、`measurements.json` 和 `report.json`。视频默认无声，有 libass 时可加英文字幕。支持 `--audio "本地音频文件"`、`--no-text` 和 `--preview`（只生成白底和模型）。
+- 白底图从实拍照片提取，GLB 和视频共享一套网格与正面贴图。单视角只适合外观展示。厚度、背面和尺寸是估计值。透明物体、遮挡、交叉细线和深孔需重点检查。要求真实接口内部、翻到背面或精确尺寸时，应补拍或提供真实模型。
+- 照片只用来制作物品外观展示。需要真人接插、实际功能演示和音乐卡点时继续下方的拍摄或 Flow 流程。该流程另需网页权限和接收者授权的预算。
+
+## Google Flow 商品视频制作与续做
 
 在存有素材的电脑上打开能操作浏览器、访问本机文件并运行剪辑工具的 AI。已有项目就在原对话发第一段。做新片时发第二段，并附上产品图或素材目录、产品用途和允许使用的积分上限。只有文字对话能力时可以用来策划。
 
@@ -54,6 +88,7 @@
 |---|---|
 | 商品分析、分镜、首尾帧设计和提示词 | 能完整读取 Markdown 的 AI 和商品信息 |
 | 在线生成新镜头 | 本人的 Google Flow 登录、可用额度、素材授权、能操作网页并取用所需图片的 AI |
-| 导出本地视频 | 已有视频素材、读写与执行权限、Python 3.9+、支持 libass / libx264 / AAC 的 FFmpeg |
+| 单图生成白底图、GLB 和展示视频 | 接收者的视觉模型、文件读写和执行权限、Node.js 18+、FFmpeg（libx264） |
+| 剪辑已有视频 | 已有视频素材、读写与执行权限、Python 3.9+、支持 libass / libx264 / AAC 的 FFmpeg |
 
 技能文件包含可选的离线剪辑程序，不含账号、密钥和商品素材。运行代码前请先检查内容。脚本可拼接、叠字和检测黑帧或冻结，手部穿模、产品失真和接线状态仍需逐帧复查。
