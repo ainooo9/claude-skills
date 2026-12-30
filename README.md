@@ -2,7 +2,7 @@
 
 [下载完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip) · [工具说明与验证记录](./tools/README.md) · [命令行自检](./tools/verify.py)
 
-11 项技能、7 个离线网页工具、13 个 Python 业务工具和 1 个自检程序。只读取说明会在当前对话使用。支持长期安装的客户端可在检查后按需安装单项，保留原版本。
+11 项技能、7 个离线网页工具、13 个 Python 业务工具、1 个本地三维商品工具和 1 个自检程序。只读取说明会在当前对话使用。支持长期安装的客户端可在检查后按需安装单项，保留原版本。
 
 **发给另一台电脑上的 AI**　复制下面两行，把第二行的方括号内容换成实际任务并附上素材或可访问的目录。若是接着做一项工作，优先发到原对话。
 
@@ -11,7 +11,7 @@
 我的任务是【替换成实际需求】。选合适的技能，按“第一次使用”自行取用和检查需要的工具，完成任务后重新打开并交付实际成果。只使用我的素材、账号和本次授权。遇到权限或安装要求时只问必要的内容。
 ```
 
-**只分享 Flow 商品视频**　[独立技能 ZIP](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)包含说明和全套本地出片工具。把链接或 ZIP 连同任务发给接收方，见[如何导入和使用](./flow-product-video/README.md)。
+**分享单图建模与 Flow 商品视频**　[独立技能 ZIP](https://raw.githubusercontent.com/ainooo9/claude-skills/master/packages/flow-product-video.zip)包含说明和全套本地出片工具。发一张实拍图，使用接收者自己的视觉模型和本地程序生成白底 PNG、带贴图的展示 GLB、15 秒竖屏 MP4。把链接或 ZIP 连同任务发给接收方，见[如何导入和使用](./flow-product-video/README.md)。
 
 **只分享某个技能**　从下方表格复制对应的「原文」链接，连同任务发给对方的 AI 即可。每份说明都提供了配套工具的获取地址。接收方可自行下载到工作目录，按需运行。
 
@@ -51,7 +51,7 @@
 
 | 任务 | 给 AI 的需求示例 | 运行条件 | 直接读取 |
 |---|---|---|---|
-| [商品短视频](./flow-product-video/) | 用商品图做 15 秒英文带货视频，完成后发回 MP4 | 需网页操作、读写文件和剪辑能力，见下文 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md) |
+| [商品短视频](./flow-product-video/) | 单图生成白底图、GLB 和 15 秒竖屏视频，支持 Flow 续做 | 单图需看图、Node.js 和 FFmpeg，Flow 另需浏览器 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md) |
 | [独立站与模拟结算](./website-builder/) | 把这份商品表做成能选款、加购和模拟结算的网页 | 可生成代码，预览需浏览器 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/website-builder/SKILL.md) |
 | [品牌首页与建站提示词](./motionsites-web-builder/) | 根据这张图写一份可直接给建站 AI 的首页设计规格 | 可纯对话 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/motionsites-web-builder/SKILL.md) |
 | [已有网页动效](./motion-site-studio/) | 修复切款跳帧和手机端卡顿，保留购买流程 | 需提供页面或代码才能针对性修改 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/motion-site-studio/SKILL.md) |
