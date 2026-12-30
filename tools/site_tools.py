@@ -152,7 +152,8 @@ def snapshot(folder):
     while pending:
         parent, prefix = pending.pop()
         for path in sorted(parent.iterdir()):
-            if path.name == ".DS_Store":
+            if (path.name.casefold() in {".ds_store", "thumbs.db", "desktop.ini"}
+                    and stat.S_ISREG(path.lstat().st_mode)):
                 continue
             name = nfc(path.name)
             safe_name(name)
@@ -363,7 +364,12 @@ def selftest():
             reject(catalog, path)
         path.write_text(json.dumps([row]))
         need(catalog(path)["buyable"] == 1, "目录检查失败")
+        (root / "Thumbs.db").write_bytes(b"explorer thumbnail cache")
+        (root / "assets").mkdir()
+        (root / "assets" / "DESKTOP.INI").write_bytes(b"[.ShellClassInfo]")
         files = snapshot(root)
+        need(all(Path(k).name.casefold() not in {"thumbs.db", "desktop.ini"} for k in files),
+             "系统目录元数据不应出现在预览或导出中")
         check(files)
         reject(check, dict(files, **{"a.css": b"div{background:url(missing.png)}"}))
         reject(check, dict(files, **{"a.css": b"div{background:url(../outside.png)}"}))
