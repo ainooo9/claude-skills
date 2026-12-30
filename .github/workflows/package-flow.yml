@@ -1,0 +1,47 @@
+name: Publish standalone Flow skill
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'flow-product-video/SKILL.md'
+      - 'flow-product-video/prepare_upload.py'
+      - 'tools/flow_prepare.py'
+      - 'tools/flow_import.py'
+      - 'tools/beat_check.py'
+      - 'tools/render.py'
+      - 'tools/verify.py'
+      - 'packages/package_flow_skill.py'
+      - '.github/workflows/package-flow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-flow-skill
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Rebuild the public ZIP from the latest default branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/master
+            git switch --detach FETCH_HEAD
+            python3 packages/package_flow_skill.py packages/flow-product-video.zip
+            python3 -m zipfile --test packages/flow-product-video.zip
+            git add -- packages/flow-product-video.zip
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh the standalone Flow skill ZIP"
+            if git push origin HEAD:refs/heads/master; then exit 0; fi
+          done
+          exit 1
