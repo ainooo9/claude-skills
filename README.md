@@ -2,7 +2,7 @@
 
 [下载完整 ZIP](https://github.com/ainooo9/claude-skills/archive/refs/heads/master.zip) · [工具说明与验证记录](./tools/README.md) · [命令行自检](./tools/verify.py)
 
-**11 项技能、7 个离线网页工具、12 个 Python 业务工具，另含 1 个自检程序。** 下载 ZIP 解压后双击 `tools/index.html` 即可使用网页。Python 用户在仓库根目录运行 `python3 tools/verify.py`，Windows 可用 `py -3 tools/verify.py`。建议用全新工作目录，个人输入和输出存放在仓库外。
+**11 项技能、7 个离线网页工具、13 个 Python 业务工具，另含 1 个自检程序。** 下载 ZIP 解压后双击 `tools/index.html` 即可使用网页。Python 用户在仓库根目录运行 `python3 tools/verify.py`，Windows 可用 `py -3 tools/verify.py`。建议用全新工作目录，个人输入和输出存放在仓库外。
 
 从一张商品图开始做短视频，搭建可交互的商品页，或者把本次工作整理给下一位 AI。每项都有可独立读取的 `SKILL.md`，可先在当前对话试用。实际出片、联网检索和本地操作取决于接收方的工具与权限。
 
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md
 
 | 任务 | 给 AI 的需求示例 | 运行条件 | 直接读取 |
 |---|---|---|---|
-| [商品短视频](./flow-product-video/) | 用商品图做 15 秒英文带货视频，先交分镜和 Flow 提示词 | 策划只需对话，出片见下文 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md) |
+| [商品短视频](./flow-product-video/) | 用商品图做 15 秒英文带货视频，完成后发回 MP4 | 需网页操作、读写文件和剪辑能力，见下文 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md) |
 | [独立站与模拟结算](./website-builder/) | 把这份商品表做成能选款、加购和模拟结算的网页 | 可生成代码，预览需浏览器 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/website-builder/SKILL.md) |
 | [品牌首页与建站提示词](./motionsites-web-builder/) | 根据这张图写一份可直接给建站 AI 的首页设计规格 | 可纯对话 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/motionsites-web-builder/SKILL.md) |
 | [已有网页动效](./motion-site-studio/) | 修复切款跳帧和手机端卡顿，保留购买流程 | 需提供页面或代码才能针对性修改 | [原文](https://raw.githubusercontent.com/ainooo9/claude-skills/master/motion-site-studio/SKILL.md) |
@@ -45,10 +45,11 @@ https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md
 ## 商品短视频专用提示词
 
 ```text
-请完整读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
-需要剪辑工具时读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/tools/README.md
-按里面的流程，用我提供的商品资料制作一条 15 秒英文 TikTok 竖屏商品视频。先准备分镜、首尾帧说明和英文提示词。缺少必要资料时问我，提交到 Flow 前核对我的账号和授权预算。剪完后检查商品形状、真实操作、前后镜头和音乐节拍。没有出片能力时交付能实际使用的脚本与提示词，说明还缺什么。
+请重新读取 https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/SKILL.md
+按“执行版 v2”直接制作并在本对话交付一条 15 秒、9:16 的英文 TikTok 商品视频。使用我提供的同款商品素材和我自己的 Google Flow，沿用本次已授权的现有积分预算，预算不明确时一次问清。请你完成分镜、准备首尾帧、实际上传和生成、下载原片、筛选、配乐卡点、剪辑及复查。按第 4.2 节先实测一张图和槽位预览，成功就继续。检查实物外观、手部动作和跨镜连续性。重开验证后把可播放的 MP4 发在这里。不要充值、发布、换账号或重复提交。若确实受阻，指出实际报错和最小必要操作。
 ```
+
+已停在“上传媒体”或已有项目时，使用[续做提示词](./flow-product-video/README.md#已有工程从中断处继续)。能否自动选图取决于执行端提供的文件选择器、素材可见性和授权。
 
 ## 谁提供账号和额度
 
