@@ -5,9 +5,9 @@ description: "为实物商品制作或修改 Google Flow、Veo 和 TikTok 竖屏
 
 # 商品短视频制作
 
-**执行版 v2.1 · 先区分交付物。** 用户说“做视频、生成、继续、剪好发我”时，目标是把可播放的 MP4 交回当前会话。先检查已有工程和可用工具，实际完成上传、生成、下载、剪辑和复核。分镜、项目、参考图、指令、排队和复核版都是中间产物。用户只要提示词、规划或离线测试时，按指定范围停下。
+**执行版 v2.2 · 先区分交付物。** 用户说“做视频、生成、继续、剪好发我”时，目标是把可播放的 MP4 交回当前会话。先检查已有工程和可用工具，实际完成上传、生成、下载、剪辑和复核。分镜、项目、参考图、指令、排队和复核版都是中间产物。用户只要提示词、规划或离线测试时，按指定范围停下。
 
-**接手已暂停的工程**　先读第 4 节，立即核对同一台电脑上的项目、已上传素材、任务历史和本地原片。停在“上传媒体”时，先按第 4.2 节实际操作一张。不要假定用户已上传，也不要要求用户先回复“传好了”。沿用本轮仍然有效的授权，已通过的镜头不重跑。本文不提供账号、权限或积分。
+**接手已暂停的工程**　先读第 4 节，立即核对同一台电脑上的项目、已上传素材、任务历史和本地原片。停在“上传媒体”时，先按第 4.2 节实际操作一张。不要假定用户已上传，也不要要求用户先回复“传好了”。沿用本轮仍然有效的授权，已通过的镜头不重跑。如另一台电脑说已试传却仍要求手动操作，重新读取这份文件，按 4.2 节定位上次实际完成的步骤。仅依赖已授权的浏览器工具选图；下载剪辑工具不会增加网页权限。
 
 ## 收到任务先做什么
 
@@ -82,18 +82,37 @@ One continuous vertical 9:16 macro shot of the same silver laptop edge. The silv
 
 ```javascript
 async function selectFrame(tab, uploadControl, approvedPath) {
-  const [picker] = await Promise.all([
-    tab.playwright.waitForEvent("filechooser", {timeout: 10000}),
-    uploadControl.click({timeout: 8000})
-  ])
-  await picker.setFiles([approvedPath])
+  if (typeof tab?.playwright?.waitForEvent !== "function" ||
+      typeof uploadControl?.click !== "function") {
+    return {step: "tool-unavailable", detail: "Missing chooser API or upload control"};
+  }
+  // Attach the listener before clicking. Capture a rejection even if clicking fails.
+  const pending = tab.playwright.waitForEvent("filechooser", {timeout: 10000})
+    .then(picker => ({picker}), error => ({detail: String(error)}));
+  try {
+    await uploadControl.click({timeout: 8000});
+  } catch (error) {
+    return {step: "click", detail: String(error)};
+  }
+  const result = await pending;
+  if (!result.picker) return {step: "filechooser", detail: result.detail};
+  if (typeof result.picker.setFiles !== "function") return {step: "setFiles-unavailable"};
+  try {
+    await result.picker.setFiles([approvedPath]);
+    return {step: "file-selected"};
+  } catch (error) {
+    return {step: "setFiles", detail: String(error)};
+  }
 }
 ```
+
+在提供上述 API 的客户端，实际调用并读取返回值，例如在已有绑定的浏览器执行环境运行 `const receipt = await selectFrame(tab, uploadControl, approvedPath)`，用该环境的输出方法查看 `receipt`。只有函数定义、点开上传弹窗或本地自检通过时，试传仍是未完成。若客户端已明确禁止该操作，直接记下限制并停止该操作，无需再试。
 
 3. 等待上传结束。核对项目中新增的缩略图和文件名，实际放入“开始帧”或“结束帧”，再次核对槽位预览、朝向和裁切。入库与选中是两步。首张通过后自己继续处理剩余所需素材。若超时，先查媒体库是否已收到，再决定是否重试。
 4. 如果当前工具未提供选择器或点击后打开了系统窗口，在客户端允许且有桌面操作权限时使用可见的原生文件对话框。macOS 确认“打开”窗口后用 ⇧⌘G 定位文件，核对选中的文件名再点“打开”。Windows 使用“文件名”框指定完整路径。若界面和工具都支持，也可从已授权位置拖放到可见的目标区域。遇到明确的权限拒绝应遵守，禁止注入网页脚本、读取登录凭据、绕开限制或自行修改安全设置。
 5. **按真实报错分流。** 找不到文件先查挂载、读权限和运行机器。未触发选择器先查是否点到了媒体库而非上传控件。若使用 ChatGPT 的 Chrome 扩展且明确报文件网址权限不足，按[官方上传说明](https://learn.chatgpt.com/docs/chrome-extension#upload-files)提示用户在该 Chrome 资料的“管理扩展程序 → ChatGPT → 详情”中决定是否允许访问文件网址，授权后重新发起同一浏览器任务。该设置仅适用于相应扩展，不套用到内置浏览器。不要将某个工具缺少权限推断成登录 Google 后一律不能上传。
-6. 现有授权方式都走不通时，写明卡在本机路径、选择器、上传、项目入库或槽位的哪一步，以及实际看到的错误。完成仍可做的剪辑和备料，保存断点，只要求一次必需的最小操作。不要许诺退出对话后自动运行。恢复后先核实现场，再从缺项继续。
+6. **复核上次声称已试传的任务。** 若已有真实错误，沿用它；之前只给出结论时先查本轮工具记录。只在未见明确拒绝且操作受支持时，查重后实测一张。向用户简短报告实际读取的技能版本、使用的浏览器（内置或扩展）、文件名、最后成功的一步、失败步骤和简短错误原文（隐去账号、令牌和私人路径）。没有接口写“未提供”，没调用写“未执行”；如果只看到待授权或原生窗口，报告可见提示。`file-selected` 仅表示工具接受了文件，要另记“媒体库可见”和“槽位已核对”。尚未核实的图片不能整夹全选。
+7. 现有授权方式都走不通时，写明卡在本机路径、选择器、上传、项目入库或槽位的哪一步，以及实际看到的错误。完成仍可做的剪辑和备料，保存断点，只要求一次必需的最小操作。不要许诺退出对话后自动运行。恢复后先核实现场，再从缺项继续。
 
 **可选本地整理工具**　遇到批量命名的图片时可检查 [prepare_upload.py 源代码](https://raw.githubusercontent.com/ainooo9/claude-skills/master/flow-product-video/prepare_upload.py)，用 Python 3.9+ 和 FFmpeg 执行。示例中的型号、镜头数和目录要替换成实际值。工具不可用时直接核对原图继续。
 
