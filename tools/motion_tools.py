@@ -11,6 +11,7 @@ Video input is optional. Provide local footage you have permission to use.
 MP4 exports are silent and optimized for seeking. Existing outputs are refused.
 """
 import argparse
+import os
 from html import escape
 from pathlib import Path
 import shutil
@@ -150,7 +151,7 @@ def drawing(tour):
 
 
 def media_tool():
-    return shutil.which('ffmpeg')
+    return shutil.which(os.environ.get('FFMPEG') or 'ffmpeg')
 
 
 def encoder():
