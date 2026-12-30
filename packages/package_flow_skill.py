@@ -14,6 +14,7 @@ SKILL = "flow-product-video"
 # Explicit members keep local accounts, product media and unrelated tools out.
 MEMBERS = {
     "SKILL.md": ROOT / SKILL / "SKILL.md",
+    "photo_studio.mjs": ROOT / SKILL / "photo_studio.mjs",
     "prepare_upload.py": ROOT / SKILL / "prepare_upload.py",
     **{f"tools/{name}.py": ROOT / "tools" / f"{name}.py"
        for name in ("beat_check", "flow_import", "flow_prepare", "render", "verify")},
